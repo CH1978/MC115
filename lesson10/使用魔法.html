@@ -1,0 +1,3023 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎄 聖誕雙面連結盒子 → Minecraft v2.3 (朝東修正版)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#0f1a14;color:#fff8ec;min-height:100vh;display:flex;flex-direction:column}
+header{padding:10px 20px;background:linear-gradient(135deg,#7a1f24,#1f4a2e);border-bottom:1px solid #3d5a46;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header h1{font-size:15px}
+header .info{font-size:11px;color:#b7cdb9}
+main{display:grid;grid-template-columns:360px 1fr 300px;gap:12px;padding:12px;flex:1;min-height:0}
+aside{background:#16261c;border:1px solid #3d5a46;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:calc(100vh - 130px)}
+.card-group{background:#1b2d21;border:1px solid #3d5a46;border-radius:8px;padding:12px}
+.card-group h3{font-size:12px;color:#f2d27a;font-weight:700;margin-bottom:10px}
+.card-group.primary{border-color:#d63a3a}
+.card-group.primary h3{color:#d63a3a}
+button,select,input[type=file],input[type=number],input[type=text],input[type=color]{font-family:inherit;font-size:12px}
+button{width:100%;padding:8px 10px;background:#22372a;border:1px solid #3d5a46;color:#fff8ec;border-radius:5px;cursor:pointer;margin-bottom:4px}
+button:hover:not(:disabled){background:#3d5a46}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:linear-gradient(135deg,#d63a3a,#a82828);border-color:#d63a3a;color:#fff;font-weight:700;padding:10px;font-size:13px}
+button.mc{background:#2e8b4a;border-color:#2e8b4a;color:#fff;font-weight:600}
+button.danger{background:#7a2323;border-color:#c04a4a}
+button.small{padding:5px 4px;font-size:11px;margin:0}
+button.active{background:#d63a3a;border-color:#d63a3a;color:#fff;font-weight:700}
+.row{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:6px}
+.row label{flex:0 0 90px;color:#b7cdb9;font-size:11.5px}
+.row input[type=range]{flex:1;accent-color:#d63a3a}
+.row input[type=number]{flex:1;padding:5px 8px;background:#22372a;border:1px solid #3d5a46;color:#fff8ec;border-radius:4px;text-align:center}
+.row .val{color:#d63a3a;font-weight:600;min-width:40px;text-align:right;font-size:11px}
+.row select{flex:1;padding:5px 8px;background:#22372a;border:1px solid #3d5a46;color:#fff8ec;border-radius:4px}
+label.check{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 0}
+label.check input{width:auto;accent-color:#d63a3a}
+.dropzone{border:2px dashed #3d5a46;border-radius:8px;padding:20px 12px;text-align:center;cursor:pointer;color:#b7cdb9;font-size:12px}
+.dropzone:hover,.dropzone.drag{border-color:#d63a3a;background:rgba(74,144,226,.08);color:#fff8ec}
+.dropzone .icon{font-size:28px;display:block;margin-bottom:6px}
+.preview-area{background:#16261c;border:1px solid #3d5a46;border-radius:8px;padding:20px;display:flex;flex-direction:column;align-items:center;overflow:auto;min-height:0;gap:16px}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;color:#7f9a86;text-align:center;gap:12px}
+.empty-state .big-icon{font-size:56px;opacity:.5}
+.empty-state h3{font-size:14px;color:#b7cdb9;font-weight:600}
+.view-toolbar{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;width:100%;max-width:640px}
+.view-toolbar button{flex:1;min-width:60px;padding:5px 8px;margin:0;font-size:10.5px;background:#22372a;border:1px solid #3d5a46}
+.view-toolbar button.active{background:#d63a3a;border-color:#d63a3a;color:#fff;font-weight:600}
+.edit-bar{display:flex;gap:6px;align-items:center;width:100%;max-width:640px;flex-wrap:wrap;margin-bottom:6px}
+.edit-bar button{width:auto;margin:0;padding:6px 12px;font-size:11.5px}
+.edit-bar button.active{background:#e74c3c;border-color:#e74c3c;color:#fff;font-weight:700}
+.edit-bar button:disabled{opacity:.35;cursor:not-allowed}
+.edit-hint{font-size:11px;color:#ffd54a;margin-left:4px}
+.side-switch{display:flex;gap:2px;background:#0f1a14;border:1px solid #3d5a46;border-radius:4px;padding:2px;margin:0 4px}
+.side-switch button{width:auto;margin:0;padding:4px 10px;font-size:11px;background:transparent;border:none;border-radius:3px;color:#b7cdb9;cursor:pointer}
+.side-switch button.active{background:#d63a3a;color:#fff;font-weight:600}
+.preview-wrap{background:#0f1a14;padding:8px;border:1px solid #3d5a46;border-radius:6px;max-width:100%}
+#origCanvas{max-width:100%;image-rendering:pixelated;display:block;border-radius:3px;background:repeating-conic-gradient(#2a2a2a 0% 25%,#1a1a1a 0% 50%) 50%/16px 16px;cursor:crosshair}
+#build3dCanvas{max-width:100%;cursor:grab;touch-action:none;display:block}
+#build3dCanvas.editing{cursor:crosshair}
+.preview-meta{font-size:11px;color:#f2d27a;font-family:'Courier New',monospace;background:#0f1a14;padding:4px 10px;border-radius:4px;border:1px solid #3d5a46;margin-top:6px}
+.preview-meta b{color:#ffd54a;font-size:12px}
+.block-list-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.block-list-header h3{margin:0;font-size:12px;color:#f2d27a}
+.block-list-header select{width:auto;padding:3px 6px;font-size:10.5px;background:#22372a;border:1px solid #3d5a46;color:#fff8ec;border-radius:4px}
+.stats-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.stats-summary>div{background:linear-gradient(135deg,#22372a,#2c4a35);border:1px solid #3d5a46;border-radius:6px;padding:8px 6px;text-align:center;font-size:10.5px;color:#b7cdb9}
+.stats-summary b{display:block;font-size:17px;color:#d63a3a;font-weight:700;margin-top:2px}
+.stats-summary b.warn{color:#e74c3c}
+.stats-detail{display:none;background:#22372a;border:1px solid #3d5a46;border-radius:6px;padding:8px;margin-bottom:10px;font-size:11px;color:#b7cdb9;line-height:1.7;max-height:220px;overflow-y:auto}
+.stats-detail.active{display:block}
+.stats-detail .stat-row{display:flex;align-items:center;gap:6px;padding:1px 0}
+.stats-detail .stat-row .sw{display:inline-block;width:12px;height:12px;border-radius:2px}
+.stats-detail .stat-row .c{color:#ffd54a;margin-left:auto;font-weight:700}
+.stats-toggle{background:#22372a;border:1px solid #3d5a46;color:#b7cdb9;font-size:10.5px;padding:4px 8px;border-radius:4px;cursor:pointer;margin-bottom:8px;width:100%}
+.block-list{display:flex;flex-direction:column;gap:4px;overflow-y:auto;max-height:calc(100vh - 400px)}
+.block-item{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:6px 8px;background:#22372a;border:1px solid #3d5a46;border-radius:5px}
+.block-item .swatch{width:34px;height:34px;border-radius:4px}
+.block-item .id{font-size:11.5px;color:#f2d27a;font-weight:700;font-family:'Courier New',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.block-item .name{font-size:10.5px;color:#c8dacb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.block-item .count{font-size:11.5px;color:#ffd54a;font-weight:700;min-width:44px;text-align:right}
+.empty-list{color:#7f9a86;font-size:11.5px;text-align:center;padding:30px 10px}
+.hidden{display:none!important}
+.tip{font-size:10.5px;color:#7f9a86;line-height:1.5;margin-top:4px}
+.tip.ok{color:#2e8b4a}
+.tip.bad{color:#e74c3c}
+.info-box{background:#22372a;border:1px solid #3d5a46;border-radius:6px;padding:8px 10px;font-size:11px;color:#b7cdb9;line-height:1.7}
+.info-box b{color:#d63a3a}
+.info-box .warn{color:#e74c3c;font-weight:700}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#22372a;border:1px solid #d63a3a;color:#fff8ec;padding:10px 18px;border-radius:6px;font-size:12px;z-index:9999;opacity:0;transition:.3s;pointer-events:none;max-width:80vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-10px)}
+.toast.error{border-color:#e74c3c;background:#3a1f1f}
+.toast.success{border-color:#2e8b4a;background:#1f3a1f}
+.progress-wrap{width:100%;max-width:500px;background:#22372a;border-radius:6px;overflow:hidden;height:24px;position:relative;display:none}
+.progress-wrap.active{display:block}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#d63a3a,#ec5555)}
+.progress-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:9998;padding:20px}
+.modal.hidden{display:none}
+.modal-content{background:#16261c;border:1px solid #3d5a46;border-radius:10px;padding:20px;max-width:90vw;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.modal-content h3{font-size:14px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.modal-actions button{width:auto;margin:0;padding:8px 16px}
+.py-content{width:90vw;max-width:920px}
+.py-meta{font-size:11px;color:#b7cdb9}
+#pyOutput{flex:1;min-height:360px;max-height:58vh;background:#0f1a14;color:#f2d27a;border:1px solid #3d5a46;border-radius:6px;padding:12px;font-family:'Courier New',monospace;font-size:11.5px;resize:vertical;white-space:pre;overflow:auto}
+.relief-list{display:flex;flex-direction:column;gap:4px;max-height:320px;overflow-y:auto;padding-right:4px}
+.relief-item{display:grid;grid-template-columns:30px 1fr 56px;gap:8px;align-items:center;padding:5px 8px;background:#22372a;border:1px solid #3d5a46;border-radius:5px}
+.relief-item .sw{width:30px;height:30px;border-radius:4px}
+.relief-item .nm{font-size:10.5px;color:#c8dacb;line-height:1.3}
+.relief-item .nm b{color:#f2d27a;font-family:'Courier New',monospace;font-size:11px;display:block}
+.relief-item input[type=number]{width:100%;padding:4px 6px;background:#0f1a14;border:1px solid #3d5a46;color:#fff8ec;border-radius:4px;text-align:center;font-size:12px;font-weight:700}
+.relief-hint{font-size:10.5px;color:#b7cdb9;padding:6px 8px;background:#0f1a14;border-radius:4px;border-left:3px solid #d63a3a;margin-bottom:8px;line-height:1.55}
+.relief-hint b{color:#ffd54a}
+.chroma-row{display:flex;gap:6px;align-items:center;flex:1}
+.chroma-row input[type=color]{flex:0 0 30px;height:26px;padding:1px;background:#22372a;border:1px solid #3d5a46;border-radius:4px;cursor:pointer}
+.chroma-row input[type=text]{flex:1;padding:5px 8px;background:#0f1a14;border:1px solid #3d5a46;color:#fff8ec;border-radius:4px;font-family:'Courier New',monospace;text-transform:uppercase;text-align:center;font-size:11.5px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
+.btn-group{display:flex;gap:4px;margin-top:6px}
+.btn-group button{flex:1;margin:0}
+.eyedropper-wrap{margin-top:6px;background:#0f1a14;border:1px solid #3d5a46;border-radius:4px;padding:6px}
+.eyedropper-wrap .hint{margin:0 0 6px;color:#ffd54a;font-size:10.5px}
+.scope-btn-group{display:flex;gap:4px;margin-bottom:8px}
+.scope-btn-group button{flex:1;padding:4px;font-size:11px;background:#22372a;border:1px solid #3d5a46;color:#b7cdb9;font-weight:bold;border-radius:4px;margin:0}
+.scope-btn-group button.active{background:#d63a3a;color:#fff;border-color:#d63a3a}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:11.5px;}
+.match-grid label{display:flex;align-items:center;gap:4px;color:#c8dacb;cursor:pointer}
+.match-grid input[type="checkbox"]{accent-color:#d63a3a;transform:scale(1.1);margin-right:2px;}
+#voxelHintBar{font-size:11px;color:#b7cdb9;display:flex;gap:10px;align-items:center;background:#0f1a14;padding:4px 10px;border-radius:4px;width:100%;max-width:640px;margin-bottom:6px;border:1px solid #3d5a46;}
+#voxelAxisLabel{font-weight:bold;color:#d63a3a;}
+#voxelRangeLabel{font-family:monospace;color:#ffd54a;}
+@media (max-width:1200px){main{grid-template-columns:340px 1fr}}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+body{background-image:radial-gradient(circle at 20% 0%,rgba(214,58,58,.12),transparent 40%),radial-gradient(circle at 80% 100%,rgba(46,139,74,.15),transparent 45%)}
+header{border-bottom:3px solid #ffd54a;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+header h1{color:#fff8ec;text-shadow:0 0 8px rgba(255,213,74,.6)}
+header::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(90deg,#d63a3a 0 14px,#2e8b4a 14px 28px,#ffd54a 28px 42px);animation:lights 1.2s steps(2) infinite}
+header{position:relative}
+@keyframes lights{50%{filter:brightness(1.6) hue-rotate(20deg)}}
+button.primary{background:linear-gradient(135deg,#d63a3a,#a82828);border-color:#ffd54a}
+button.mc{background:#2e8b4a;border-color:#ffd54a}
+.card-group{border-top:2px solid #2e8b4a}
+.card-group.primary{border-top:2px solid #d63a3a}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.85;user-select:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(40px) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 聖誕雙面連結盒子 → Minecraft v2.3 🎅 (朝東修正版)</h1>
+  <span class="info">雙面編輯 · 中間層 · 內部建造 · 類別過濾</span>
+</header>
+
+<main>
+  <aside class="left">
+    <div class="card-group">
+      <h3>📁 上傳圖片</h3>
+      <div class="dropzone" id="dropzone"><span class="icon">📤</span>點擊或拖曳圖片到此<br><span style="font-size:10px;color:#7f9a86">PNG / JPG / WebP</span></div>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+      <div class="btn-group">
+        <button id="flipHBtn" class="small">↔️ 水平翻轉</button>
+        <button id="flipVBtn" class="small">↕️ 垂直翻轉</button>
+      </div>
+      <button id="trimBtn" class="small hidden" style="margin-top:6px">✂️ 自動裁白</button>
+      <button id="resetEditsBtn" class="small danger hidden" style="margin-top:6px">🔄 還原所有編輯</button>
+      <button id="clearBtn" class="small danger hidden" style="margin-top:6px">🗑️ 清除圖片</button>
+      <p class="tip" id="imgInfo"></p>
+    </div>
+
+    <details class="card-group" open>
+      <summary style="cursor:pointer;font-size:12px;color:#f2d27a;font-weight:700">⚙️ 像素化設定</summary>
+      <div style="margin-top:10px">
+        <div class="row">
+          <label>寬 × 高</label>
+          <input type="number" id="widthInput" value="32" min="4" max="128">
+          <span style="color:#b7cdb9">×</span>
+          <input type="number" id="heightInput" value="32" min="4" max="128">
+        </div>
+        <p class="tip" id="ratioTip">上傳圖片後自動偵測比例</p>
+        <p class="tip ok" id="sizeTip">像素：32 × 32</p>
+        <div class="presets">
+          <button class="small" data-w="16" data-h="16">16²</button>
+          <button class="small" data-w="24" data-h="24">24²</button>
+          <button class="small" data-w="32" data-h="32">32²</button>
+          <button class="small" data-w="48" data-h="48">48²</button>
+          <button class="small" data-w="64" data-h="64">64²</button>
+          <button class="small" data-w="96" data-h="96">96²</button>
+        </div>
+        <div class="row"><label>模糊</label><input type="range" id="blurRange" min="0" max="10" value="0" step="1"><span class="val" id="blurVal">0</span></div>
+        <div class="row">
+          <label>抖動</label>
+          <select id="ditherSelect">
+            <option value="none" selected>無</option>
+            <option value="floyd">Floyd-Steinberg</option>
+            <option value="atkinson">Atkinson</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="removeWhite"> 移除白色背景</label>
+      </div>
+    </details>
+
+    <details class="card-group" open>
+      <summary style="cursor:pointer;font-size:12px;color:#f2d27a;font-weight:700">🎨 匹配類別（可複選）</summary>
+      <div class="match-grid">
+        <label><input type="checkbox" class="mat-type" value="混凝土" checked> 🧱 混凝土</label>
+        <label><input type="checkbox" class="mat-type" value="羊毛" checked> 🧶 羊毛</label>
+        <label><input type="checkbox" class="mat-type" value="陶瓦" checked> 🟫 陶瓦</label>
+        <label><input type="checkbox" class="mat-type" value="帶釉陶瓦"> ✨ 釉陶</label>
+        <label><input type="checkbox" class="mat-type" value="染色玻璃"> 🫧 玻璃</label>
+        <label><input type="checkbox" class="mat-type" value="潛影盒"> 📦 潛影盒</label>
+        <label><input type="checkbox" class="mat-type" value="石頭/泥土"> 🪨 石/土</label>
+        <label><input type="checkbox" class="mat-type" value="金屬/礦物"> ⛏️ 金屬</label>
+        <label><input type="checkbox" class="mat-type" value="燈光/發光" checked> 💡 燈光</label>
+        <label><input type="checkbox" class="mat-type" value="其他"> ❓ 其他</label>
+      </div>
+      <p class="tip" style="margin-top:8px;color:#e74c3c">⚠️ 建議保留混凝土、羊毛、燈光以確保安全轉換。</p>
+    </details>
+
+    <details class="card-group">
+      <summary style="cursor:pointer;font-size:12px;color:#f2d27a;font-weight:700">🎚️ 影像調整</summary>
+      <div style="margin-top:10px">
+        <div class="row"><label>亮度</label><input type="range" id="brightnessRange" min="-100" max="100" value="0" step="1"><span class="val" id="brightnessVal">0</span></div>
+        <div class="row"><label>對比</label><input type="range" id="contrastRange" min="-100" max="100" value="0" step="1"><span class="val" id="contrastVal">0</span></div>
+        <div class="row"><label>飽和度</label><input type="range" id="saturationRange" min="-100" max="100" value="0" step="1"><span class="val" id="saturationVal">0</span></div>
+        <button id="resetAdjustBtn" class="small">↺ 重設調整</button>
+      </div>
+    </details>
+
+    <details class="card-group" open>
+      <summary style="cursor:pointer;font-size:12px;color:#f2d27a;font-weight:700">🟩 去背 / 色鍵</summary>
+      <div style="margin-top:10px">
+        <label class="check"><input type="checkbox" id="greenKeyEnabled"> 啟用去背</label>
+        <div class="row" style="margin-top:8px">
+          <label>去背色</label>
+          <div class="chroma-row">
+            <input type="color" id="chromaColorPicker" value="#00FF00">
+            <input type="text" id="chromaHex" value="#00FF00" maxlength="7">
+          </div>
+        </div>
+        <div class="btn-group" style="margin-bottom:6px">
+          <button class="small" id="sampleCornerBtn">📐 左上角</button>
+          <button class="small" id="eyedropperBtn">🖱️ 點擊取色</button>
+        </div>
+        <div class="btn-group" style="margin-bottom:6px">
+          <button class="small" id="autoToleranceBtn">✨ 自動容差</button>
+        </div>
+        <div id="eyedropperWrap" class="eyedropper-wrap hidden">
+          <p class="hint">🎯 點擊下圖任意位置取色（自動套用去背）</p>
+          <canvas id="origCanvas" width="200" height="200"></canvas>
+        </div>
+        <div class="row"><label>容差</label><input type="range" id="greenTolerance" min="5" max="180" value="30" step="1"><span class="val" id="greenToleranceVal">30</span></div>
+        <div class="row"><label>邊緣柔化</label><input type="range" id="greenFeather" min="0" max="40" value="8" step="1"><span class="val" id="greenFeatherVal">8</span></div>
+        <label class="check"><input type="checkbox" id="greenErode"> 邊緣侵蝕</label>
+        <label class="check"><input type="checkbox" id="greenSpill" checked> 智能抑制溢色</label>
+      </div>
+    </details>
+
+    <div class="card-group primary">
+      <h3>📦 盒子參數</h3>
+      <div class="row"><label>擠出高度 D</label><input type="range" id="boxDepth" min="2" max="64" value="16"><span class="val" id="boxDepthV">16</span></div>
+      <div class="row"><label>側壁厚度</label><input type="range" id="boxThickness" min="1" max="3" value="1"><span class="val" id="boxThicknessV">1</span></div>
+      <div class="row">
+        <label>中間層</label>
+        <select id="midLayerMode">
+          <option value="none" selected>無（中空）</option>
+          <option value="plug">封孔（堵住孔洞）</option>
+          <option value="fill">實心隔板</option>
+        </select>
+      </div>
+      <div class="row"><label>中層 Z</label><input type="range" id="midLayerZ" min="1" max="15" value="8"><span class="val" id="midLayerZV">8</span></div>
+      <div class="row">
+        <label>側壁模式</label>
+        <select id="boxSideColor">
+          <option value="edge" selected>輪廓像素本色</option>
+          <option value="solid">單一方塊</option>
+          <option value="avg">平均色</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>側壁方塊</label>
+        <select id="boxSolidCode" style="flex:1"></select>
+      </div>
+      <div class="row">
+        <label>朝向</label>
+        <select id="boxOrientation">
+          <option value="NS">南北向 (正面朝北)</option>
+          <option value="EW" selected>东西向 (正面朝东)</option>
+        </select>
+      </div>
+      <div class="info-box" id="boxStats" style="margin-top:8px">尚未轉換</div>
+    </div>
+
+    <div class="card-group primary">
+      <h3>🔄 批次替換方塊</h3>
+      <div class="row">
+        <label>來源</label>
+        <select id="replaceSrc" style="flex:1"></select>
+      </div>
+      <div class="row">
+        <label>目標</label>
+        <select id="replaceDst" style="flex:1">
+          <option value="AIR">❌ 清除（設為空氣）</option>
+        </select>
+      </div>
+      <div class="btn-group" style="margin-top:8px">
+        <button class="small" id="btnReplaceAll">🌍 整體替換</button>
+        <button class="small" id="btnReplaceSlice">📏 當前切片替換</button>
+      </div>
+    </div>
+
+    <div class="card-group primary">
+      <h3>🗿 浮雕厚度</h3>
+      <label class="check"><input type="checkbox" id="reliefEnabled"> 啟用浮雕</label>
+      <div id="reliefPanel" class="hidden" style="margin-top:8px">
+        <div class="relief-hint">🎨 每個顏色獨立厚度。<b>最小 1</b><br>📦 頂面<b>往上凸</b>、底面<b>往下凸</b></div>
+        <div class="row"><label>整體厚度</label><input type="range" id="reliefGlobalThick" min="1" max="8" value="1" step="1"><span class="val" id="reliefGlobalThickVal">1</span></div>
+        <button class="small" id="reliefApplyAll" style="margin-bottom:8px;background:linear-gradient(135deg,#d63a3a,#a82828);color:#fff;font-weight:700">🎯 套用到全部顏色</button>
+        <div class="row"><label>預設厚度</label><input type="number" id="reliefDefault" value="1" min="1" max="8" step="1"><span style="color:#b7cdb9;font-size:11px">格</span></div>
+        <div class="row"><label>快速套用</label>
+          <select id="reliefAuto">
+            <option value="brightness-dark">依明度：暗 → 厚</option>
+            <option value="brightness-light">依明度：亮 → 厚</option>
+            <option value="saturation">依飽和度：艷 → 厚</option>
+            <option value="count">依數量：少 → 厚</option>
+            <option value="one">全部歸 1</option>
+          </select>
+        </div>
+        <button class="small" id="reliefApplyAuto" style="margin-bottom:8px">🎯 套用快速設定</button>
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <span class="tip" style="margin:0">目前使用顏色：</span>
+          <span class="tip ok" id="reliefColorCount" style="margin:0">0 色</span>
+        </div>
+        <div id="reliefColorList" class="relief-list"><div class="empty-list">請先轉換圖片</div></div>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h3>⚡ 建造速度</h3>
+      <div class="row">
+        <label>速度模式</label>
+        <select id="speedMode">
+          <option value="slow">🐢 慢速</option>
+          <option value="medium" selected>🚶 中速</option>
+          <option value="fast">🐇 快速</option>
+        </select>
+      </div>
+      <p class="tip" id="speedInfo">每批 50 個，暫停 100ms</p>
+    </div>
+
+    <div class="card-group">
+      <h3>🎮 遊戲指令</h3>
+      <label class="check"><input type="checkbox" id="cmdDraw" checked> <code>build_art</code> — 建造</label>
+      <label class="check"><input type="checkbox" id="cmdView" checked> <code>view</code> — 記錄原點</label>
+      <label class="check"><input type="checkbox" id="cmdClear" checked> <code>clear</code> — 清除</label>
+      <label class="check"><input type="checkbox" id="cmdSetup" checked> <code>setup</code> — 環境</label>
+    </div>
+
+    <div class="card-group primary">
+      <h3>📄 匯出</h3>
+      <div class="row" style="margin-bottom:8px">
+        <label>標題</label>
+        <input type="text" id="titleInput" value="未命名作品" maxlength="60"
+               style="flex:1;padding:5px 8px;background:#0f1a14;border:1px solid #3d5a46;color:#fff8ec;border-radius:4px;font-size:12px">
+      </div>
+      <button id="showPyBtn" class="mc" disabled>📄 顯示 .py 內容</button>
+      <button id="exportPy" class="mc" disabled>🏗️ 下載 .py 檔案</button>
+      <button id="export3dPng">💾 3D 預覽 PNG</button>
+      <div class="btn-group">
+        <button id="exportBlueprint" class="small" disabled>🖼️ 像素藍圖 PNG</button>
+        <button id="exportJson" class="small" disabled>📦 JSON</button>
+      </div>
+      <button id="importJson" style="margin-top:4px">📥 匯入 JSON</button>
+      <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none">
+      <button id="resetAllBtn" class="danger" style="margin-top:6px">🧹 重置全部</button>
+    </div>
+  </aside>
+
+  <div class="preview-area">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+      <div class="progress-text" id="progressText">準備中...</div>
+    </div>
+    <div class="empty-state" id="emptyMsg">
+      <div class="big-icon">🎁</div>
+      <h3>上傳圖片，開始製作聖誕禮物盒 🎅</h3>
+      <p>雙面獨立編輯 · 中間層連接 · 3D 切片內部建造 · 滴管取色 · 類別過濾</p>
+    </div>
+    <div id="previewSection" class="hidden">
+      <div class="edit-bar" id="editBar">
+        <button id="editPixelBtn">✏️ 編輯像素</button>
+        <button id="voxelEditBtn">🔧 內部建造</button>
+        <span class="side-switch hidden" id="sideSwitch">
+          <button data-side="front" class="active">正面</button>
+          <button data-side="back">背面</button>
+        </span>
+        <button id="undoEditBtn" class="hidden" disabled>↩️ 撤銷</button>
+        <button id="resetPixelsBtn" class="hidden">🔙 全部還原</button>
+        <span class="edit-hint hidden" id="editHint">拖曳擦除 · Esc 退出編輯</span>
+      </div>
+      <div class="edit-bar hidden" id="voxelBar">
+        <select id="voxelAxis" style="width:auto;padding:4px 6px;background:#22372a;border:1px solid #3d5a46;color:#fff8ec;border-radius:4px;font-size:11px">
+          <option value="z">Z 前後（橫切）</option>
+          <option value="y">Y 上下（水平切片）</option>
+          <option value="x">X 左右（縱切）</option>
+        </select>
+        <input type="range" id="voxelSlice" min="0" max="16" value="8" style="flex:0 0 110px;accent-color:#d63a3a">
+        <span id="voxelSliceV" style="font-size:11px;color:#d63a3a;min-width:52px">8/16</span>
+        <button id="voxelPrev" class="small" style="width:auto;padding:3px 8px;margin:0">◀</button>
+        <button id="voxelNext" class="small" style="width:auto;padding:3px 8px;margin:0">▶</button>
+        <button id="voxelModeErase" class="small active" style="width:auto;padding:4px 10px;margin:0;background:#d63a3a;border-color:#d63a3a;color:#fff">🧹 擦除</button>
+        <button id="voxelModePaint" class="small" style="width:auto;padding:4px 10px;margin:0">🎨 填色</button>
+        <select id="voxelBlockCode" style="width:auto;padding:4px 6px;background:#22372a;border:1px solid #3d5a46;color:#fff8ec;border-radius:4px;font-size:11px;max-width:160px;"></select>
+        <button id="voxelUndo" class="small" style="width:auto;padding:4px 10px;margin:0" disabled>↩️</button>
+        <button id="voxelReset" class="small danger" style="width:auto;padding:4px 10px;margin:0">🔄 重設</button>
+      </div>
+      <div id="voxelHintBar" class="hidden">
+        <span id="voxelAxisLabel">Z 軸切片</span>
+        <span id="voxelRangeLabel">範圍 X: 0~36 | Y: 0~36</span>
+      </div>
+      <div class="view-toolbar">
+        <button data-view="iso" class="active">45° 等角</button>
+        <button data-view="front">正面</button>
+        <button data-view="side">側面</button>
+        <button data-view="top">俯視</button>
+        <button data-view="depth">🔵 Z 深度</button>
+        <button data-view="reset">↺ 重置</button>
+      </div>
+      <div class="preview-wrap"><canvas id="build3dCanvas" width="760" height="540"></canvas></div>
+      <div class="preview-meta" id="previewMeta">—</div>
+    </div>
+  </div>
+
+  <aside class="right">
+    <div class="block-list-header">
+      <h3 id="blockListTitle">🧱 使用方塊</h3>
+      <select id="sortSelect">
+        <option value="count">依數量</option>
+        <option value="id">依 ID</option>
+        <option value="name">依名稱</option>
+      </select>
+    </div>
+    <div class="scope-btn-group">
+      <button id="btnScopeAll" class="active">🌍 整體</button>
+      <button id="btnScopeSlice">📏 當前層</button>
+    </div>
+    <div class="stats-summary">
+      <div>總方塊<b id="statTotal">—</b></div>
+      <div>使用顏色<b id="statColors">—</b></div>
+    </div>
+    <button class="stats-toggle" id="statsToggle">📋 展開詳細色表</button>
+    <div class="stats-detail" id="statsDetail"></div>
+    <div class="block-list" id="blockList"><div class="empty-list">尚未生成</div></div>
+  </aside>
+</main>
+
+<div class="modal hidden" id="pyModal">
+  <div class="modal-content py-content">
+    <h3>🏗️ .py 腳本</h3>
+    <p class="py-meta" id="pyMeta">—</p>
+    <textarea id="pyOutput" readonly spellcheck="false" wrap="off"></textarea>
+    <div class="modal-actions">
+      <button id="pySelectAll">🔍 全選</button>
+      <button id="pyCopy" class="mc">📋 複製全部</button>
+      <button id="pyDownload">💾 下載 .py</button>
+      <button id="pyClose">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CONFIG = {
+  MAX_FILE_SIZE: 15*1024*1024,
+  MIN_DIM: 4, MAX_DIM: 128,
+  MAX_IMG_SIDE: 1024,
+  MAX_BLOCKS: 60000,
+  WHITE_THRESHOLD: 240,
+  PROGRESS_CHUNK: 8,
+};
+const SPEED_PRESETS = {slow:{batch:30,pause:100},medium:{batch:50,pause:100},fast:{batch:200,pause:20}};
+
+const MC_BLOCKS_RAW = [
+  {code:'WHITE_CONCRETE', name:'白色混凝土', hex:'#FFFFFF', cat:'混凝土'},
+  {code:'ORANGE_CONCRETE', name:'橘色混凝土', hex:'#D87F33', cat:'混凝土'},
+  {code:'MAGENTA_CONCRETE', name:'洋紅色混凝土', hex:'#B24CD8', cat:'混凝土'},
+  {code:'LIGHT_BLUE_CONCRETE', name:'淺藍色混凝土', hex:'#6699D8', cat:'混凝土'},
+  {code:'YELLOW_CONCRETE', name:'黃色混凝土', hex:'#E5E533', cat:'混凝土'},
+  {code:'LIME_CONCRETE', name:'淺綠色混凝土', hex:'#7FCC19', cat:'混凝土'},
+  {code:'PINK_CONCRETE', name:'粉紅色混凝土', hex:'#F27FA5', cat:'混凝土'},
+  {code:'GRAY_CONCRETE', name:'灰色混凝土', hex:'#4C4C4C', cat:'混凝土'},
+  {code:'LIGHT_GRAY_CONCRETE', name:'淺灰色混凝土', hex:'#999999', cat:'混凝土'},
+  {code:'CYAN_CONCRETE', name:'青色混凝土', hex:'#4C7F99', cat:'混凝土'},
+  {code:'PURPLE_CONCRETE', name:'紫色混凝土', hex:'#7F3FB2', cat:'混凝土'},
+  {code:'BLUE_CONCRETE', name:'藍色混凝土', hex:'#334CB2', cat:'混凝土'},
+  {code:'BROWN_CONCRETE', name:'棕色混凝土', hex:'#664C33', cat:'混凝土'},
+  {code:'GREEN_CONCRETE', name:'綠色混凝土', hex:'#667F33', cat:'混凝土'},
+  {code:'RED_CONCRETE', name:'紅色混凝土', hex:'#993333', cat:'混凝土'},
+  {code:'BLACK_CONCRETE', name:'黑色混凝土', hex:'#191919', cat:'混凝土'},
+  {code:'WOOL', name:'白色羊毛', hex:'#E9ECEC', cat:'羊毛'},
+  {code:'ORANGE_WOOL', name:'橘色羊毛', hex:'#F07613', cat:'羊毛'},
+  {code:'MAGENTA_WOOL', name:'洋紅色羊毛', hex:'#BD44B3', cat:'羊毛'},
+  {code:'LIGHT_BLUE_WOOL', name:'淺藍色羊毛', hex:'#3AAFD9', cat:'羊毛'},
+  {code:'YELLOW_WOOL', name:'黃色羊毛', hex:'#F8C627', cat:'羊毛'},
+  {code:'LIME_WOOL', name:'淺綠色羊毛', hex:'#70B919', cat:'羊毛'},
+  {code:'PINK_WOOL', name:'粉紅色羊毛', hex:'#ED8DAC', cat:'羊毛'},
+  {code:'GRAY_WOOL', name:'灰色羊毛', hex:'#3E4447', cat:'羊毛'},
+  {code:'LIGHT_GRAY_WOOL', name:'淺灰色羊毛', hex:'#8E8E86', cat:'羊毛'},
+  {code:'CYAN_WOOL', name:'青色羊毛', hex:'#158991', cat:'羊毛'},
+  {code:'PURPLE_WOOL', name:'紫色羊毛', hex:'#792AAC', cat:'羊毛'},
+  {code:'BLUE_WOOL', name:'藍色羊毛', hex:'#35399D', cat:'羊毛'},
+  {code:'BROWN_WOOL', name:'棕色羊毛', hex:'#724728', cat:'羊毛'},
+  {code:'GREEN_WOOL', name:'綠色羊毛', hex:'#546D1B', cat:'羊毛'},
+  {code:'RED_WOOL', name:'紅色羊毛', hex:'#A12722', cat:'羊毛'},
+  {code:'BLACK_WOOL', name:'黑色羊毛', hex:'#141519', cat:'羊毛'},
+  {code:'WHITE_TERRACOTTA', name:'白色陶瓦', hex:'#D1B1A1', cat:'陶瓦'},
+  {code:'ORANGE_TERRACOTTA', name:'橘色陶瓦', hex:'#A15325', cat:'陶瓦'},
+  {code:'MAGENTA_TERRACOTTA', name:'洋紅色陶瓦', hex:'#96586D', cat:'陶瓦'},
+  {code:'LIGHT_BLUE_TERRACOTTA', name:'淺藍色陶瓦', hex:'#727E89', cat:'陶瓦'},
+  {code:'YELLOW_TERRACOTTA', name:'黃色陶瓦', hex:'#B98423', cat:'陶瓦'},
+  {code:'LIME_TERRACOTTA', name:'淺綠色陶瓦', hex:'#68732E', cat:'陶瓦'},
+  {code:'PINK_TERRACOTTA', name:'粉紅色陶瓦', hex:'#A14E4E', cat:'陶瓦'},
+  {code:'GRAY_TERRACOTTA', name:'灰色陶瓦', hex:'#3A2A24', cat:'陶瓦'},
+  {code:'LIGHT_GRAY_TERRACOTTA', name:'淺灰色陶瓦', hex:'#8A7273', cat:'陶瓦'},
+  {code:'CYAN_TERRACOTTA', name:'青色陶瓦', hex:'#575B5B', cat:'陶瓦'},
+  {code:'PURPLE_TERRACOTTA', name:'紫色陶瓦', hex:'#75485D', cat:'陶瓦'},
+  {code:'BLUE_TERRACOTTA', name:'藍色陶瓦', hex:'#4A3B5B', cat:'陶瓦'},
+  {code:'BROWN_TERRACOTTA', name:'棕色陶瓦', hex:'#4D3223', cat:'陶瓦'},
+  {code:'GREEN_TERRACOTTA', name:'綠色陶瓦', hex:'#4C522A', cat:'陶瓦'},
+  {code:'RED_TERRACOTTA', name:'紅色陶瓦', hex:'#8E3C34', cat:'陶瓦'},
+  {code:'BLACK_TERRACOTTA', name:'黑色陶瓦', hex:'#251610', cat:'陶瓦'},
+  {code:'WHITE_GLAZED_TERRACOTTA', name:'白色帶釉陶瓦', hex:'#D1B1A1', cat:'帶釉陶瓦'},
+  {code:'ORANGE_GLAZED_TERRACOTTA', name:'橘色帶釉陶瓦', hex:'#A15325', cat:'帶釉陶瓦'},
+  {code:'MAGENTA_GLAZED_TERRACOTTA', name:'洋紅色帶釉陶瓦', hex:'#96586D', cat:'帶釉陶瓦'},
+  {code:'LIGHT_BLUE_GLAZED_TERRACOTTA', name:'淺藍色帶釉陶瓦', hex:'#727E89', cat:'帶釉陶瓦'},
+  {code:'YELLOW_GLAZED_TERRACOTTA', name:'黃色帶釉陶瓦', hex:'#B98423', cat:'帶釉陶瓦'},
+  {code:'LIME_GLAZED_TERRACOTTA', name:'淺綠色帶釉陶瓦', hex:'#68732E', cat:'帶釉陶瓦'},
+  {code:'PINK_GLAZED_TERRACOTTA', name:'粉紅色帶釉陶瓦', hex:'#A14E4E', cat:'帶釉陶瓦'},
+  {code:'GRAY_GLAZED_TERRACOTTA', name:'灰色帶釉陶瓦', hex:'#3A2A24', cat:'帶釉陶瓦'},
+  {code:'LIGHT_GRAY_GLAZED_TERRACOTTA', name:'淺灰色帶釉陶瓦', hex:'#8A7273', cat:'帶釉陶瓦'},
+  {code:'CYAN_GLAZED_TERRACOTTA', name:'青色帶釉陶瓦', hex:'#575B5B', cat:'帶釉陶瓦'},
+  {code:'PURPLE_GLAZED_TERRACOTTA', name:'紫色帶釉陶瓦', hex:'#75485D', cat:'帶釉陶瓦'},
+  {code:'BLUE_GLAZED_TERRACOTTA', name:'藍色帶釉陶瓦', hex:'#4A3B5B', cat:'帶釉陶瓦'},
+  {code:'BROWN_GLAZED_TERRACOTTA', name:'棕色帶釉陶瓦', hex:'#4D3223', cat:'帶釉陶瓦'},
+  {code:'GREEN_GLAZED_TERRACOTTA', name:'綠色帶釉陶瓦', hex:'#4C522A', cat:'帶釉陶瓦'},
+  {code:'RED_GLAZED_TERRACOTTA', name:'紅色帶釉陶瓦', hex:'#8E3C34', cat:'帶釉陶瓦'},
+  {code:'BLACK_GLAZED_TERRACOTTA', name:'黑色帶釉陶瓦', hex:'#251610', cat:'帶釉陶瓦'},
+  {code:'SHULKER_BOX', name:'白色潛影盒', hex:'#E9ECEC', cat:'潛影盒'},
+  {code:'ORANGE_SHULKER_BOX', name:'橘色潛影盒', hex:'#F07613', cat:'潛影盒'},
+  {code:'MAGENTA_SHULKER_BOX', name:'洋紅色潛影盒', hex:'#BD44B3', cat:'潛影盒'},
+  {code:'LIGHT_BLUE_SHULKER_BOX', name:'淺藍色潛影盒', hex:'#3AAFD9', cat:'潛影盒'},
+  {code:'YELLOW_SHULKER_BOX', name:'黃色潛影盒', hex:'#F8C627', cat:'潛影盒'},
+  {code:'LIME_SHULKER_BOX', name:'淺綠色潛影盒', hex:'#70B919', cat:'潛影盒'},
+  {code:'PINK_SHULKER_BOX', name:'粉紅色潛影盒', hex:'#ED8DAC', cat:'潛影盒'},
+  {code:'GRAY_SHULKER_BOX', name:'灰色潛影盒', hex:'#3E4447', cat:'潛影盒'},
+  {code:'SILVER_SHULKER_BOX', name:'淺灰色潛影盒', hex:'#8E8E86', cat:'潛影盒'},
+  {code:'CYAN_SHULKER_BOX', name:'青色潛影盒', hex:'#158991', cat:'潛影盒'},
+  {code:'PURPLE_SHULKER_BOX', name:'紫色潛影盒', hex:'#792AAC', cat:'潛影盒'},
+  {code:'BLUE_SHULKER_BOX', name:'藍色潛影盒', hex:'#35399D', cat:'潛影盒'},
+  {code:'BROWN_SHULKER_BOX', name:'棕色潛影盒', hex:'#724728', cat:'潛影盒'},
+  {code:'GREEN_SHULKER_BOX', name:'綠色潛影盒', hex:'#546D1B', cat:'潛影盒'},
+  {code:'RED_SHULKER_BOX', name:'紅色潛影盒', hex:'#A12722', cat:'潛影盒'},
+  {code:'BLACK_SHULKER_BOX', name:'黑色潛影盒', hex:'#141519', cat:'潛影盒'},
+  {code:'WHITE_STAINED_GLASS', name:'白色染色玻璃', hex:'#FFFFFF', cat:'染色玻璃'},
+  {code:'ORANGE_STAINED_GLASS', name:'橘色染色玻璃', hex:'#D87F33', cat:'染色玻璃'},
+  {code:'MAGENTA_STAINED_GLASS', name:'洋紅色染色玻璃', hex:'#B24CD8', cat:'染色玻璃'},
+  {code:'LIGHT_BLUE_STAINED_GLASS', name:'淺藍色染色玻璃', hex:'#6699D8', cat:'染色玻璃'},
+  {code:'YELLOW_STAINED_GLASS', name:'黃色染色玻璃', hex:'#E5E533', cat:'染色玻璃'},
+  {code:'LIME_STAINED_GLASS', name:'淺綠色染色玻璃', hex:'#7FCC19', cat:'染色玻璃'},
+  {code:'PINK_STAINED_GLASS', name:'粉紅色染色玻璃', hex:'#F27FA5', cat:'染色玻璃'},
+  {code:'GRAY_STAINED_GLASS', name:'灰色染色玻璃', hex:'#4C4C4C', cat:'染色玻璃'},
+  {code:'LIGHT_GRAY_STAINED_GLASS', name:'淺灰色染色玻璃', hex:'#999999', cat:'染色玻璃'},
+  {code:'CYAN_STAINED_GLASS', name:'青色染色玻璃', hex:'#4C7F99', cat:'染色玻璃'},
+  {code:'PURPLE_STAINED_GLASS', name:'紫色染色玻璃', hex:'#7F3FB2', cat:'染色玻璃'},
+  {code:'BLUE_STAINED_GLASS', name:'藍色染色玻璃', hex:'#334CB2', cat:'染色玻璃'},
+  {code:'BROWN_STAINED_GLASS', name:'棕色染色玻璃', hex:'#664C33', cat:'染色玻璃'},
+  {code:'GREEN_STAINED_GLASS', name:'綠色染色玻璃', hex:'#667F33', cat:'染色玻璃'},
+  {code:'RED_STAINED_GLASS', name:'紅色染色玻璃', hex:'#993333', cat:'染色玻璃'},
+  {code:'BLACK_STAINED_GLASS', name:'黑色染色玻璃', hex:'#191919', cat:'染色玻璃'},
+  {code:'WHITE_STAINED_GLASS_PANE', name:'白色染色玻璃片', hex:'#FFFFFF', cat:'染色玻璃'},
+  {code:'ORANGE_STAINED_GLASS_PANE', name:'橘色染色玻璃片', hex:'#D87F33', cat:'染色玻璃'},
+  {code:'MAGENTA_STAINED_GLASS_PANE', name:'洋紅色染色玻璃片', hex:'#B24CD8', cat:'染色玻璃'},
+  {code:'LIGHT_BLUE_STAINED_GLASS_PANE', name:'淺藍色染色玻璃片', hex:'#6699D8', cat:'染色玻璃'},
+  {code:'YELLOW_STAINED_GLASS_PANE', name:'黃色染色玻璃片', hex:'#E5E533', cat:'染色玻璃'},
+  {code:'LIME_STAINED_GLASS_PANE', name:'淺綠色染色玻璃片', hex:'#7FCC19', cat:'染色玻璃'},
+  {code:'PINK_STAINED_GLASS_PANE', name:'粉紅色染色玻璃片', hex:'#F27FA5', cat:'染色玻璃'},
+  {code:'GRAY_STAINED_GLASS_PANE', name:'灰色染色玻璃片', hex:'#4C4C4C', cat:'染色玻璃'},
+  {code:'LIGHT_GRAY_STAINED_GLASS_PANE', name:'淺灰色染色玻璃片', hex:'#999999', cat:'染色玻璃'},
+  {code:'CYAN_STAINED_GLASS_PANE', name:'青色染色玻璃片', hex:'#4C7F99', cat:'染色玻璃'},
+  {code:'PURPLE_STAINED_GLASS_PANE', name:'紫色染色玻璃片', hex:'#7F3FB2', cat:'染色玻璃'},
+  {code:'BLUE_STAINED_GLASS_PANE', name:'藍色染色玻璃片', hex:'#334CB2', cat:'染色玻璃'},
+  {code:'BROWN_STAINED_GLASS_PANE', name:'棕色染色玻璃片', hex:'#664C33', cat:'染色玻璃'},
+  {code:'GREEN_STAINED_GLASS_PANE', name:'綠色染色玻璃片', hex:'#667F33', cat:'染色玻璃'},
+  {code:'RED_STAINED_GLASS_PANE', name:'紅色染色玻璃片', hex:'#993333', cat:'染色玻璃'},
+  {code:'BLACK_STAINED_GLASS_PANE', name:'黑色染色玻璃片', hex:'#191919', cat:'染色玻璃'},
+  {code:'STONE', name:'石頭', hex:'#7A7A7A', cat:'石頭/泥土'},
+  {code:'COBBLESTONE', name:'圓石', hex:'#8E8E8E', cat:'石頭/泥土'},
+  {code:'DIRT', name:'泥土', hex:'#79553A', cat:'石頭/泥土'},
+  {code:'SAND', name:'沙子', hex:'#DBD3A0', cat:'石頭/泥土'},
+  {code:'SANDSTONE', name:'砂岩', hex:'#E0D8B0', cat:'石頭/泥土'},
+  {code:'OBSIDIAN', name:'黑曜石', hex:'#1A0E2A', cat:'石頭/泥土'},
+  {code:'COAL_BLOCK', name:'煤炭塊', hex:'#0F0F0F', cat:'金屬/礦物'},
+  {code:'IRON_BLOCK', name:'鐵塊', hex:'#D8D8D8', cat:'金屬/礦物'},
+  {code:'GOLD_BLOCK', name:'金塊', hex:'#FAEE4D', cat:'金屬/礦物'},
+  {code:'DIAMOND_BLOCK', name:'鑽石塊', hex:'#5CDBD5', cat:'金屬/礦物'},
+  {code:'EMERALD_BLOCK', name:'綠寶石塊', hex:'#00D93A', cat:'金屬/礦物'},
+  {code:'LAPIS_LAZULI_BLOCK', name:'青金石塊', hex:'#4A80FF', cat:'金屬/礦物'},
+  {code:'REDSTONE_BLOCK', name:'紅石塊', hex:'#AB1B00', cat:'金屬/礦物'},
+  {code:'BLOCK_OF_COPPER', name:'銅塊', hex:'#C06B4A', cat:'金屬/礦物'},
+  {code:'AMETHYST_BLOCK', name:'紫水晶塊', hex:'#9A6FD4', cat:'金屬/礦物'},
+  {code:'BONE_BLOCK', name:'骨塊', hex:'#E8E2D0', cat:'金屬/礦物'},
+  {code:'GLOWSTONE', name:'螢石', hex:'#FFE46E', cat:'燈光/發光'},
+  {code:'SEA_LANTERN', name:'海燈籠', hex:'#B0D8C8', cat:'燈光/發光'},
+  {code:'SHROOMLIGHT', name:'菌光體', hex:'#FF9A3C', cat:'燈光/發光'},
+  {code:'OCHRE_FROGLIGHT', name:'赭色蛙明燈', hex:'#DDA071', cat:'燈光/發光'},
+  {code:'VERDANT_FROGLIGHT', name:'綠色蛙明燈', hex:'#A9C29D', cat:'燈光/發光'},
+  {code:'PEARLESCENT_FROGLIGHT', name:'珠光蛙明燈', hex:'#DFC3D2', cat:'燈光/發光'},
+  {code:'MOSS_BLOCK', name:'苔蘚塊', hex:'#5E7A32', cat:'其他'},
+  {code:'PUMPKIN', name:'南瓜', hex:'#E08000', cat:'其他'},
+  {code:'MELON_BLOCK', name:'西瓜', hex:'#6BA830', cat:'其他'},
+  {code:'ICE', name:'冰', hex:'#A0C0FF', cat:'其他'},
+  {code:'BLUE_ICE', name:'藍冰', hex:'#74A8FF', cat:'其他'},
+  {code:'PACKED_ICE', name:'浮冰', hex:'#5C8CFF', cat:'其他'},
+  {code:'CLAY', name:'黏土塊', hex:'#A4A8B8', cat:'其他'},
+];
+const ALL_BLOCKS = MC_BLOCKS_RAW.map(b => ({code: b.code, name: b.name, hex: b.hex, cat: b.cat}));
+
+const state = {
+  originalImg: null, img: null, result: null,
+  cropRect: null, flipH: false, flipV: false,
+  brightness: 0, contrast: 0, saturation: 0,
+  greenKeyEnabled: false, greenTolerance: 30, greenErode: false, greenFeather: 8, greenSpill: true, chromaHex: '#00FF00',
+  speedMode: 'medium',
+  box: {depth: 16, thickness: 1, sideColor: 'edge', solidCode: 'GRAY_CONCRETE', orientation: 'EW'},
+  midLayer: {mode: 'none', z: 8},
+  relief: {enabled: false, thickness: {}, defaultThickness: 1},
+  view3d: {yaw: -Math.PI/4, pitch: Math.PI/6, zoom: 1, depthMode: false, dragSpeed: 0.018},
+  boxes: null, voxels: null, processing: false, pixelsVersion: 0,
+  edit: {active:false, undoStack:[], hover:null, drawing:false, lastCell:null, dirty:false, rafPending:false},
+  editSide: 'front',
+  voxelEdit: {active:false, axis:'z', slice:0, mode:'erase', code:'RED_CONCRETE', undoStack:[], hover:null, drawing:false, lastKey:null, dirty:false},
+  _origPixels: null, _origPixelsBack: null,
+  title: '未命名作品',
+  statScope: 'all',
+  allowedCats: new Set(['混凝土', '羊毛', '陶瓦', '燈光/發光'])
+};
+const $ = id => document.getElementById(id);
+
+let eyedropperActive = false;
+
+function toast(msg, type='') {
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.className = 'toast ' + type; }, 3500);
+}
+
+// ============ 顏色工具 ============
+function hexToRgb(hex){hex=hex.replace('#','');if(hex.length===8)hex=hex.slice(0,6);const n=parseInt(hex,16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255};}
+function rgbToHex(r,g,b){return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase();}
+function shadeHex(hex,f){const c=hexToRgb(hex);return 'rgb('+Math.min(255,Math.round(c.r*f))+','+Math.min(255,Math.round(c.g*f))+','+Math.min(255,Math.round(c.b*f))+')';}
+function clamp(v){return Math.max(0,Math.min(255,v));}
+function nextTick(){return new Promise(r=>setTimeout(r,0));}
+function rgbToHsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d!==0){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;}return[h,mx===0?0:(d/mx)*100,mx*100];}
+function hsvToRgb(h,s,v){s/=100;v/=100;const c=v*s,x=c*(1-Math.abs(((h/60)%2)-1)),m=v-c;let r=0,g=0,b=0;if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}return[Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];}
+function rgbToLab(r,g,b){let rr=r/255,gg=g/255,bb=b/255;rr=rr>0.04045?Math.pow((rr+0.055)/1.055,2.4):rr/12.92;gg=gg>0.04045?Math.pow((gg+0.055)/1.055,2.4):gg/12.92;bb=bb>0.04045?Math.pow((bb+0.055)/1.055,2.4):bb/12.92;let x=(rr*0.4124+gg*0.3576+bb*0.1805)/0.95047;let y=(rr*0.2126+gg*0.7152+bb*0.0722);let z=(rr*0.0193+gg*0.1192+bb*0.9505)/1.08883;x=x>0.008856?Math.cbrt(x):7.787*x+16/116;y=y>0.008856?Math.cbrt(y):7.787*y+16/116;z=z>0.008856?Math.cbrt(z):7.787*z+16/116;return[116*y-16,500*(x-y),200*(y-z)];}
+function deltaE2000(l1,l2){const[L1,a1,b1]=l1,[L2,a2,b2]=l2;const C1=Math.sqrt(a1*a1+b1*b1),C2=Math.sqrt(a2*a2+b2*b2),Cbar=(C1+C2)/2;const G=0.5*(1-Math.sqrt(Math.pow(Cbar,7)/(Math.pow(Cbar,7)+Math.pow(25,7))));const a1p=(1+G)*a1,a2p=(1+G)*a2;const C1p=Math.sqrt(a1p*a1p+b1*b1),C2p=Math.sqrt(a2p*a2p+b2*b2);let h1p=Math.atan2(b1,a1p)*180/Math.PI+(Math.atan2(b1,a1p)<0?360:0);let h2p=Math.atan2(b2,a2p)*180/Math.PI+(Math.atan2(b2,a2p)<0?360:0);const dLp=L2-L1,dCp=C2p-C1p;let dhp=h2p-h1p;if(Math.abs(dhp)>180)dhp-=(dhp>0?360:-360);const dHp=2*Math.sqrt(C1p*C2p)*Math.sin(dhp*Math.PI/360);const Lbarp=(L1+L2)/2,Cbarp=(C1p+C2p)/2;let hbarp=(h1p+h2p)/2;if(Math.abs(h1p-h2p)>180)hbarp+=180;const T=1-0.17*Math.cos((hbarp-30)*Math.PI/180)+0.24*Math.cos((2*hbarp)*Math.PI/180)+0.32*Math.cos((3*hbarp+6)*Math.PI/180)-0.20*Math.cos((4*hbarp-63)*Math.PI/180);const SL=1+(0.015*Math.pow(Lbarp-50,2))/Math.sqrt(20+Math.pow(Lbarp-50,2));const SC=1+0.045*Cbarp,SH=1+0.015*Cbarp*T;const RT=-2*Math.sqrt(Math.pow(Cbarp,7)/(Math.pow(Cbarp,7)+Math.pow(25,7)))*Math.sin(60*Math.exp(-Math.pow((hbarp-275)/25,2))*Math.PI/180);return Math.sqrt(Math.pow(dLp/SL,2)+Math.pow(dCp/SC,2)+Math.pow(dHp/SH,2)+RT*(dCp/SC)*(dHp/SH));}
+
+// ============ 圖片處理 ============
+function removeChromaKey(img, hexColor, tolerance, erode, feather, spillSuppress){
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  const x=c.getContext('2d');x.drawImage(img,0,0);
+  const imageData=x.getImageData(0,0,img.width,img.height);
+  const d=imageData.data,w=img.width,h=img.height;
+  const krgb=hexToRgb(hexColor);
+  const [kh,ks,kv]=rgbToHsv(krgb.r,krgb.g,krgb.b);
+  const sTol=Math.max(25,tolerance*0.5),vTol=Math.max(25,tolerance*0.5);
+  for(let i=0;i<d.length;i+=4){
+    if(d[i+3]===0)continue;
+    const [hh,ss,vv]=rgbToHsv(d[i],d[i+1],d[i+2]);
+    let dh=Math.abs(hh-kh);if(dh>180)dh=360-dh;
+    const ds=Math.abs(ss-ks),dv=Math.abs(vv-kv);
+    if(dh<tolerance && ds<sTol && dv<vTol){d[i+3]=0;}
+    else if(feather>0 && dh<tolerance+feather && ds<sTol*1.5 && dv<vTol*1.5){
+      const t=(dh-tolerance)/feather;
+      const alpha=Math.round(255*Math.max(0,Math.min(1,t)));
+      if(alpha<d[i+3])d[i+3]=alpha;
+    }
+  }
+  if(erode){
+    const copy=new Uint8ClampedArray(d);
+    for(let y=1;y<h-1;y++)for(let xx=1;xx<w-1;xx++){
+      const i=(y*w+xx)*4;
+      if(copy[i+3]===0||copy[i+3]<255)continue;
+      const n=[((y-1)*w+xx)*4,((y+1)*w+xx)*4,(y*w+(xx-1))*4,(y*w+(xx+1))*4];
+      if(n.filter(j=>copy[j+3]===0).length>=3)d[i+3]=0;
+    }
+  }
+  if(spillSuppress && ks > 10){
+    const spillTol=Math.max(10,tolerance*0.9);
+    for(let i=0;i<d.length;i+=4){
+      if(d[i+3]===0)continue;
+      const [hh,ss,vv]=rgbToHsv(d[i],d[i+1],d[i+2]);
+      let dh=Math.abs(hh-kh);if(dh>180)dh=360-dh;
+      if(dh<spillTol && ss>10){
+        const strength=1-(dh/spillTol);
+        const newS=Math.max(0,ss-50*strength);
+        const [r2,g2,b2]=hsvToRgb(hh,newS,vv);
+        d[i]=r2;d[i+1]=g2;d[i+2]=b2;
+      }
+    }
+  }
+  x.putImageData(imageData,0,0);
+  return c;
+}
+function applyAdjustments(img,br,co,sa){
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  const x=c.getContext('2d');x.drawImage(img,0,0);
+  const d=x.getImageData(0,0,img.width,img.height),a=d.data;
+  const bri=br*2.55,con=(100+co)/100,off=128*(1-con),sat=(100+sa)/100;
+  for(let i=0;i<a.length;i+=4){
+    if(a[i+3]===0)continue;
+    let r=a[i]+bri,g=a[i+1]+bri,b=a[i+2]+bri;
+    r=con*r+off;g=con*g+off;b=con*b+off;
+    const gy=0.2126*r+0.7152*g+0.0722*b;
+    r=gy+(r-gy)*sat;g=gy+(g-gy)*sat;b=gy+(b-gy)*sat;
+    a[i]=Math.max(0,Math.min(255,r));a[i+1]=Math.max(0,Math.min(255,g));a[i+2]=Math.max(0,Math.min(255,b));
+  }
+  x.putImageData(d,0,0);return c;
+}
+function processImage(){
+  if(!state.originalImg)return null;
+  let s=state.originalImg;
+  if(state.cropRect){const{x,y,w,h}=state.cropRect;const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(s,x,y,w,h,0,0,w,h);s=c;}
+  if(state.flipH||state.flipV){const c=document.createElement('canvas');c.width=s.width;c.height=s.height;const x=c.getContext('2d');x.translate(state.flipH?s.width:0,state.flipV?s.height:0);x.scale(state.flipH?-1:1,state.flipV?-1:1);x.drawImage(s,0,0);s=c;}
+  if(state.brightness!==0||state.contrast!==0||state.saturation!==0)s=applyAdjustments(s,state.brightness,state.contrast,state.saturation);
+  if(state.greenKeyEnabled)s=removeChromaKey(s,state.chromaHex,state.greenTolerance,state.greenErode,state.greenFeather,state.greenSpill);
+  return s;
+}
+function getImageBeforeChromaKey(){
+  if(!state.originalImg) return null;
+  let s = state.originalImg;
+  if(state.cropRect){const{x,y,w,h}=state.cropRect;const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(s,x,y,w,h,0,0,w,h);s=c;}
+  if(state.flipH||state.flipV){const c=document.createElement('canvas');c.width=s.width;c.height=s.height;const x=c.getContext('2d');x.translate(state.flipH?s.width:0,state.flipV?s.height:0);x.scale(state.flipH?-1:1,state.flipV?-1:1);x.drawImage(s,0,0);s=c;}
+  if(state.brightness!==0||state.contrast!==0||state.saturation!==0)s=applyAdjustments(s,state.brightness,state.contrast,state.saturation);
+  return s;
+}
+function drawToCanvas(canvas, img){
+  if(!canvas || !img) return;
+  const maxW = 280;
+  const ratio = Math.min(maxW / img.width, 1);
+  canvas.width = Math.max(1, Math.round(img.width * ratio));
+  canvas.height = Math.max(1, Math.round(img.height * ratio));
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+}
+function autoTrimWhite(img){
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  const x=c.getContext('2d');x.drawImage(img,0,0);
+  const d=x.getImageData(0,0,img.width,img.height).data;
+  const TH=CONFIG.WHITE_THRESHOLD;
+  let minX=img.width,minY=img.height,maxX=0,maxY=0,found=false;
+  for(let y=0;y<img.height;y++)for(let x2=0;x2<img.width;x2++){
+    const i=(y*img.width+x2)*4,a=d[i+3];
+    if(a>=128&&(d[i]<TH||d[i+1]<TH||d[i+2]<TH)){found=true;if(x2<minX)minX=x2;if(y<minY)minY=y;if(x2>maxX)maxX=x2;if(y>maxY)maxY=y;}
+  }
+  if(!found||(minX===0&&minY===0&&maxX===img.width-1&&maxY===img.height-1))return null;
+  return{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1};
+}
+function getActualSize(){
+  let bW=parseInt($('widthInput').value,10),bH=parseInt($('heightInput').value,10);
+  if(isNaN(bW)||bW<CONFIG.MIN_DIM)bW=32;
+  if(isNaN(bH)||bH<CONFIG.MIN_DIM)bH=32;
+  const W=Math.min(bW,CONFIG.MAX_DIM),H=Math.min(bH,CONFIG.MAX_DIM);
+  return {W,H,clamped:(W!==bW||H!==bH)};
+}
+function updateSizeTip(){
+  const {W,H,clamped}=getActualSize();
+  let txt=`像素：${W} × ${H}`;
+  if(clamped)txt+=' ⚠️ 已縮放至上限';
+  $('sizeTip').textContent=txt;
+  $('sizeTip').className='tip '+(clamped?'bad':'ok');
+}
+function detectRatio(img){
+  const iw=img.width,ih=img.height,r=iw/ih;
+  const C=[{n:'1:1',r:1,w:32,h:32},{n:'4:3',r:4/3,w:40,h:30},{n:'3:4',r:3/4,w:30,h:40},{n:'16:9',r:16/9,w:64,h:36},{n:'9:16',r:9/16,w:36,h:64},{n:'3:2',r:3/2,w:48,h:32},{n:'2:3',r:2/3,w:32,h:48}];
+  let best=null,bd=Infinity;
+  for(const c of C){const d=Math.abs(r-c.r);if(d<bd){bd=d;best=c;}}
+  if(bd<=0.03)return{w:best.w,h:best.h,name:best.n,exact:true};
+  if(iw>=ih)return{w:32,h:Math.max(CONFIG.MIN_DIM,Math.round(32*ih/iw)),name:`${iw}:${ih}`,exact:false};
+  return{w:Math.max(CONFIG.MIN_DIM,Math.round(32*iw/ih)),h:32,name:`${iw}:${ih}`,exact:false};
+}
+
+// ============ 色板 & 工具 ============
+function getFilteredPalette() {
+  const seen = new Set();
+  const out = [];
+  for (const c of ALL_BLOCKS) {
+    if (!state.allowedCats.has(c.cat)) continue;
+    const key = c.hex.toUpperCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const rgb = hexToRgb(c.hex);
+    out.push({...c, r: rgb.r, g: rgb.g, b: rgb.b, lab: rgbToLab(rgb.r, rgb.g, rgb.b)});
+  }
+  return out;
+}
+
+function clonePixelGrid(grid){
+  return grid.map(row => row.map(p => p ? {hex:p.hex, code:p.code, name:p.name} : null));
+}
+function getEditPixels(){
+  return state.editSide === 'back' ? state.result.pixelsBack : state.result.pixels;
+}
+function findColorByHex(hex){
+  if(!hex)return null;
+  const h=hex.toUpperCase();
+  return ALL_BLOCKS.find(c=>c.hex.toUpperCase()===h);
+}
+function findColorByCode(code){
+  return ALL_BLOCKS.find(c => c.code === code);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
+
+function hexToConst(hex){
+  if(!hex) return 'GRAY_CONCRETE';
+  const h = hex.toUpperCase();
+  const exact = ALL_BLOCKS.find(c => c.hex.toUpperCase() === h);
+  if (exact) return exact.code;
+  const rgb = hexToRgb(hex);
+  const lab = rgbToLab(rgb.r, rgb.g, rgb.b);
+  let best = null, bd = Infinity;
+  for (const c of ALL_BLOCKS) {
+    const rgb2 = hexToRgb(c.hex);
+    const lab2 = rgbToLab(rgb2.r, rgb2.g, rgb2.b);
+    const d = deltaE2000(lab, lab2);
+    if (d < bd) { bd = d; best = c; }
+  }
+  return best ? best.code : 'GRAY_CONCRETE';
+}
+
+function blocksToVoxels(blocks){
+  const m = new Map();
+  for(const b of blocks){
+    const key = b.x + ',' + b.y + ',' + b.z;
+    if(m.has(key)) continue;
+    const info = b.code ? findColorByCode(b.code) : findColorByHex(b.hex);
+    m.set(key, { hex: b.hex, code: b.code || (info ? info.code : '') });
+  }
+  return m;
+}
+function voxelsToBlocks(voxels){
+  const arr = [];
+  for(const [key, info] of voxels){
+    const p = key.split(',');
+    arr.push({ x: +p[0], y: +p[1], z: +p[2], hex: info.hex, code: info.code || '' });
+  }
+  return arr;
+}
+
+// ============ 像素化 ============
+async function convert(){
+  if(!state.img||state.processing)return;
+  state.processing=true;
+  try{
+    const {W,H}=getActualSize();
+    if(W<CONFIG.MIN_DIM||H<CONFIG.MIN_DIM){toast('尺寸太小','error');return;}
+    const blur=parseInt($('blurRange').value,10);
+    const dither=$('ditherSelect').value;
+    const rbg=$('removeWhite').checked;
+    
+    const activePalette = getFilteredPalette();
+    if (activePalette.length === 0) {
+      toast('⚠️ 請至少勾選一個匹配類別！', 'error');
+      state.processing = false;
+      return;
+    }
+
+    setProgress(5,'縮放...');await nextTick();
+    const scale=4,bW=W*scale,bH=H*scale;
+    const tmp=document.createElement('canvas');tmp.width=bW;tmp.height=bH;
+    const tc=tmp.getContext('2d');tc.imageSmoothingEnabled=true;tc.imageSmoothingQuality='high';
+    tc.clearRect(0,0,bW,bH);tc.drawImage(state.img,0,0,bW,bH);
+    setProgress(15,'模糊...');await nextTick();
+    const blurC=document.createElement('canvas');blurC.width=bW;blurC.height=bH;
+    const bc=blurC.getContext('2d');bc.filter=`blur(${blur*scale}px)`;bc.drawImage(tmp,0,0);
+    const sm=document.createElement('canvas');sm.width=W;sm.height=H;
+    const sc=sm.getContext('2d');sc.imageSmoothingEnabled=true;sc.imageSmoothingQuality='high';sc.drawImage(blurC,0,0,W,H);
+    setProgress(25,'讀取像素...');await nextTick();
+    const id=sc.getImageData(0,0,W,H),data=id.data,pixels=[];
+    for(let y=0;y<H;y++){
+      const row=[];
+      for(let x=0;x<W;x++){
+        const i=(y*W+x)*4;
+        const r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+        if(a<200||(rbg&&r>240&&g>240&&b>240))row.push(null);
+        else row.push({r,g,b});
+      }
+      pixels.push(row);
+    }
+    setProgress(40,'匹配色板...');await nextTick();
+    const buf=pixels.map(row=>row.map(p=>p?{r:p.r,g:p.g,b:p.b}:null));
+    const matched=Array.from({length:H},()=>new Array(W).fill(null));
+    for(let y=0;y<H;y++){
+      for(let x=0;x<W;x++){
+        const p=buf[y][x];
+        if(!p)continue;
+        const lab=rgbToLab(p.r,p.g,p.b);
+        let best=null,bd=Infinity;
+        for(const c of activePalette){const d=deltaE2000(lab,c.lab);if(d<bd){bd=d;best=c;}}
+        matched[y][x]={hex:best.hex,code:best.code,name:best.name};
+        if(dither!=='none'){
+          const er=p.r-best.r,eg=p.g-best.g,eb=p.b-best.b;
+          const k=dither==='floyd'
+            ?[[1,0,7/16],[-1,1,3/16],[0,1,5/16],[1,1,1/16]]
+            :[[1,0,1/8],[2,0,1/8],[-1,1,1/8],[0,1,1/8],[1,1,1/8],[0,2,1/8]];
+          for(const[dx,dy,w]of k){
+            const nx=x+dx,ny=y+dy;
+            if(nx<0||nx>=W||ny<0||ny>=H)continue;
+            if(!buf[ny][nx])continue;
+            buf[ny][nx].r=clamp(buf[ny][nx].r+er*w);
+            buf[ny][nx].g=clamp(buf[ny][nx].g+eg*w);
+            buf[ny][nx].b=clamp(buf[ny][nx].b+eb*w);
+          }
+        }
+      }
+      if(y%CONFIG.PROGRESS_CHUNK===0){setProgress(40+y/H*40,`匹配 ${Math.round(y/H*100)}%`);await nextTick();}
+    }
+    setProgress(85,'組合盒子...');await nextTick();
+    state.result = { W, H, pixels: matched, pixelsBack: clonePixelGrid(matched) };
+    state._origPixels = clonePixelGrid(matched);
+    state._origPixelsBack = clonePixelGrid(matched);
+    state.pixelsVersion++;
+    state.voxels = null;
+    state.edit.undoStack = [];
+    updateEditButtons();
+    rebuildBox();
+    setProgress(100,'完成');
+    renderResult(W,H,matched);
+    updateReliefUI();updatePreviewMeta();syncExportBtn();
+    $('emptyMsg').style.display='none';
+    $('previewSection').classList.remove('hidden');
+    setTimeout(()=>{$('progressWrap').classList.remove('active');},300);
+  }catch(err){
+    console.error(err);toast('轉換失敗：'+err.message,'error');
+    $('progressWrap').classList.remove('active');
+  }finally{state.processing=false;}
+}
+function setProgress(p,t){$('progressWrap').classList.add('active');$('progressBar').style.width=Math.max(0,Math.min(100,p))+'%';$('progressText').textContent=t||`${Math.round(p)}%`;}
+
+// ============ 盒子核心 ============
+function getReliefThickness(code){
+  if(!state.relief.enabled)return 0;
+  const t=state.relief.thickness[code];
+  const v=(t===undefined||t===null)?state.relief.defaultThickness:t;
+  return Math.max(1,Math.min(8,v));
+}
+
+function buildBoxCore(frontPixels, backPixels, depth, thickness, sideColor, solidCode, reliefEnabled, midMode, midZ){
+  const H = frontPixels.length, W = frontPixels[0].length;
+  const pad = thickness + 1;
+  const W2 = W + pad * 2, H2 = H + pad * 2;
+  const key = (x,y) => y * W2 + x;
+  const unkey = k => [k % W2, Math.floor(k / W2)];
+  const N4 = [[-1,0],[1,0],[0,-1],[0,1]];
+  const N8 = [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
+
+  const isEW = state.box.orientation === 'EW';
+  const mapCoord = (x, y, z) => {
+    if (!isEW) return { x, y, z };
+    return { x: depth - z, y: y, z: W2 - 1 - x };
+  };
+
+  const topFront = new Map(), topBack = new Map(), unionTop = new Map();
+  for(let y = 0; y < H; y++){
+    const my = H - 1 - y;
+    for(let x = 0; x < W; x++){
+      const f = frontPixels[y][x], b = backPixels[y][x];
+      const k = key(x + pad, my + pad);
+      if(f){ topFront.set(k, {hex:f.hex, code:f.code}); unionTop.set(k, {hex:f.hex, code:f.code}); }
+      if(b){ topBack.set(k, {hex:b.hex, code:b.code}); if(!unionTop.has(k)) unionTop.set(k, {hex:b.hex, code:b.code}); }
+    }
+  }
+  if(unionTop.size === 0){
+    return {W2,H2,top:unionTop,frontMap:topFront,backMap:topBack,side:new Map(),hole:new Set(),outerEdge:new Set(),blocks:[],maxThick:0};
+  }
+
+  const transparent = new Set();
+  for(let y = 0; y < H2; y++) for(let x = 0; x < W2; x++){
+    const k = key(x, y);
+    if(!unionTop.has(k)) transparent.add(k);
+  }
+  const outside = new Set();
+  const st = [];
+  for(let x = 0; x < W2; x++){
+    if(transparent.has(x)) st.push(x);
+    if(transparent.has((H2-1)*W2+x)) st.push((H2-1)*W2+x);
+  }
+  for(let y = 0; y < H2; y++){
+    if(transparent.has(y*W2)) st.push(y*W2);
+    if(transparent.has(y*W2+W2-1)) st.push(y*W2+W2-1);
+  }
+  while(st.length){
+    const k = st.pop();
+    if(outside.has(k) || !transparent.has(k)) continue;
+    outside.add(k);
+    const [x,y] = unkey(k);
+    for(const [dx,dy] of N4){
+      const nk = (y+dy)*W2 + (x+dx);
+      if(transparent.has(nk) && !outside.has(nk)) st.push(nk);
+    }
+  }
+  const hole = new Set();
+  for(const k of transparent) if(!outside.has(k)) hole.add(k);
+
+  const outerEdge = new Set();
+  for(const [k] of unionTop){
+    const [x,y] = unkey(k);
+    let hasOut = false;
+    for(const [dx,dy] of N8){
+      if(outside.has(key(x+dx, y+dy))){ hasOut = true; break; }
+    }
+    if(hasOut) outerEdge.add(k);
+  }
+
+  const side = new Map();
+  let frontier = new Map();
+  for(const k of outerEdge){
+    const [x,y] = unkey(k);
+    const info = unionTop.get(k);
+    for(const [dx,dy] of N8){
+      const nx = x+dx, ny = y+dy;
+      if(nx < 0 || nx >= W2 || ny < 0 || ny >= H2) continue;
+      const nk = key(nx, ny);
+      if(unionTop.has(nk) || !outside.has(nk)) continue;
+      if(!frontier.has(nk)) frontier.set(nk, {hex: info.hex, code: info.code});
+    }
+  }
+  for(const [k,v] of frontier) side.set(k, v);
+  for(let t = 1; t < thickness; t++){
+    const next = new Map();
+    for(const [k,info] of frontier){
+      const [x,y] = unkey(k);
+      for(const [dx,dy] of N8){
+        const nx = x+dx, ny = y+dy;
+        if(nx < 0 || nx >= W2 || ny < 0 || ny >= H2) continue;
+        const nk = key(nx, ny);
+        if(unionTop.has(nk) || side.has(nk)) continue;
+        if(!outside.has(nk)) continue;
+        if(!next.has(nk)) next.set(nk, {hex: info.hex, code: info.code});
+      }
+    }
+    for(const [k,v] of next) side.set(k, v);
+    frontier = next;
+  }
+
+  let avgHex = '#888888', avgCode = 'GRAY_CONCRETE';
+  {
+    let rr = 0, gg = 0, bb = 0, n = 0;
+    for(const info of unionTop.values()){ const c = hexToRgb(info.hex); rr += c.r; gg += c.g; bb += c.b; n++; }
+    if(n){ avgHex = rgbToHex(rr/n, gg/n, bb/n); avgCode = hexToConst(avgHex); }
+  }
+  const solidInfo = findColorByCode(solidCode);
+  const solidHex = solidInfo ? solidInfo.hex : '#7F7F7F';
+  const sideColorMap = new Map();
+  for(const [k,info] of side){
+    let hex = info.hex, code = info.code;
+    if(sideColor === 'solid'){ hex = solidHex; code = solidCode; }
+    else if(sideColor === 'avg'){ hex = avgHex; code = avgCode; }
+    sideColorMap.set(k, {hex, code});
+  }
+
+  const blocks = [];
+  for(const [k,info] of topFront){ const [x,y] = unkey(k); const p = mapCoord(x,y,0); blocks.push({x:p.x, y:p.y, z:p.z, hex:info.hex, code:info.code}); }
+  for(const [k,info] of topBack){ const [x,y] = unkey(k); const p = mapCoord(x,y,depth); blocks.push({x:p.x, y:p.y, z:p.z, hex:info.hex, code:info.code}); }
+  for(const [k,info] of sideColorMap){
+    const [x,y] = unkey(k);
+    for(let z = 0; z <= depth; z++){
+      const p = mapCoord(x,y,z);
+      blocks.push({x:p.x, y:p.y, z:p.z, hex:info.hex, code:info.code});
+    }
+  }
+
+  let maxThick = 0;
+  if(reliefEnabled){
+    for(const [k,info] of unionTop){
+      const t = getReliefThickness(info.code);
+      if(t > maxThick) maxThick = t;
+      if(t < 1) continue;
+      const [x,y] = unkey(k);
+      for(let d = 1; d <= t; d++){
+        let p = mapCoord(x, y, depth + d);
+        blocks.push({x:p.x, y:p.y, z:p.z, hex:info.hex, code:info.code});
+        p = mapCoord(x, y, -d);
+        blocks.push({x:p.x, y:p.y, z:p.z, hex:info.hex, code:info.code});
+      }
+    }
+  }
+
+  if(midMode !== 'none' && depth >= 2){
+    const z = Math.max(1, Math.min(depth - 1, midZ|0));
+    let targets;
+    if(midMode === 'plug'){
+      targets = hole;
+    } else {
+      targets = new Set();
+      for(const k of unionTop.keys()) targets.add(k);
+      for(const k of hole) targets.add(k);
+    }
+    for(const k of targets){
+      const [x,y] = unkey(k);
+      const p = mapCoord(x, y, z);
+      blocks.push({x:p.x, y:p.y, z:p.z, hex:avgHex, code:avgCode});
+    }
+  }
+
+  const seen = new Set(), unique = [];
+  for(const b of blocks){
+    const kk = b.x + ',' + b.y + ',' + b.z;
+    if(seen.has(kk)) continue;
+    seen.add(kk);
+    unique.push(b);
+  }
+
+  return {W2,H2,top:unionTop,frontMap:topFront,backMap:topBack,side:sideColorMap,hole,outerEdge,blocks:unique,maxThick};
+}
+
+function rebuildBox(){
+  if(!state.result){state.boxes=null;state.voxels=null;return;}
+  state.boxes = buildBoxCore(
+    state.result.pixels, state.result.pixelsBack,
+    state.box.depth, state.box.thickness,
+    state.box.sideColor, state.box.solidCode,
+    state.relief.enabled, state.midLayer.mode, state.midLayer.z
+  );
+
+  const paramsKey = [
+    state.box.depth, state.box.thickness, state.box.sideColor, state.box.solidCode,
+    state.box.orientation,
+    state.relief.enabled, state.midLayer.mode, state.midLayer.z,
+    JSON.stringify(state.relief.thickness), state.relief.defaultThickness,
+    state.pixelsVersion,
+  ].join('|');
+
+  if(state.voxels && state.voxels._paramsKey === paramsKey){
+    state.boxes.blocks = voxelsToBlocks(state.voxels);
+  } else {
+    state.voxels = blocksToVoxels(state.boxes.blocks);
+    state.voxels._paramsKey = paramsKey;
+  }
+
+  updateBoxStats();
+  renderPreview();
+  updateStats();
+  updateBlockList();
+  updatePreviewMeta();
+  syncExportBtn();
+}
+
+function updateBoxStats(){
+  const el = $('boxStats');
+  if(!state.result){ el.textContent = '尚未轉換'; return; }
+  if(!state.boxes){ el.textContent = '無數據'; return; }
+  const box = state.boxes;
+  const total = box.blocks.length;
+  const warn = total > CONFIG.MAX_BLOCKS;
+  const topY = state.box.depth + box.maxThick, botY = -box.maxThick;
+  let html = '';
+  html += `正面 <b>${box.frontMap.size}</b> · 背面 <b>${box.backMap.size}</b> · 側壁 <b>${box.side.size}</b>`;
+  if(state.midLayer.mode !== 'none') html += ` · 中層 <b>${state.midLayer.mode === 'plug' ? '封孔' : '隔板'}</b>`;
+  html += `<br>外徑 <b>${box.W2}×${box.H2}</b> · Y <b>${botY}</b> ~ <b>${topY}</b><br>`;
+  html += `總方塊 <b style="color:${warn?'#e74c3c':'#ffd54a'}">${total.toLocaleString()}</b>`;
+  if(warn) html += ` <span class="warn">⚠️ 超過 ${CONFIG.MAX_BLOCKS.toLocaleString()}</span>`;
+  html += `<br>孔洞 <b>${box.hole.size}</b> 格`;
+  if(state.relief.enabled && box.maxThick > 0) html += ` · 最大浮雕 <b>${box.maxThick}</b>`;
+  el.innerHTML = html;
+}
+
+// ============ 3D 渲染 ============
+function getFacePoints(b, axis, sign){
+  const{x,y,z}=b;
+  if(axis==='x'){const fx=sign>0?x+1:x;return[{x:fx,y,z},{x:fx,y:y+1,z},{x:fx,y:y+1,z:z+1},{x:fx,y,z:z+1}];}
+  if(axis==='y'){const fy=sign>0?y+1:y;return[{x,y:fy,z},{x:x+1,y:fy,z},{x:x+1,y:fy,z:z+1},{x,y:fy,z:z+1}];}
+  const fz=sign>0?z+1:z;
+  return[{x,y,z:fz},{x:x+1,y,z:fz},{x:x+1,y:y+1,z:fz},{x,y:y+1,z:fz}];
+}
+
+let _renderPending=false,_lastRenderTime=0;
+function renderPreview(){
+  const now=performance.now();
+  const minInterval=state.boxes&&state.boxes.blocks.length>15000?100:16;
+  if(now-_lastRenderTime<minInterval){if(!_renderPending){_renderPending=true;setTimeout(()=>{_renderPending=false;_lastRenderTime=performance.now();doRenderPreview();},minInterval);}return;}
+  _lastRenderTime=now;
+  if(_renderPending)return;
+  _renderPending=true;
+  requestAnimationFrame(()=>{_renderPending=false;_lastRenderTime=performance.now();doRenderPreview();});
+}
+
+function drawGizmo(ctx, x, y, size, right, up, camDir) {
+  const axes = [
+    { name: 'X', color: '#ff4d4d', dir: {x:1, y:0, z:0} },
+    { name: 'Y', color: '#4dff4d', dir: {x:0, y:1, z:0} },
+    { name: 'Z', color: '#4d4dff', dir: {x:0, y:0, z:1} }
+  ];
+  axes.forEach(axis => {
+    const dx = axis.dir.x * right.x + axis.dir.y * right.y + axis.dir.z * right.z;
+    const dy = axis.dir.x * up.x + axis.dir.y * up.y + axis.dir.z * up.z;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dx * size, y - dy * size);
+    ctx.strokeStyle = axis.color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = axis.color;
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(axis.name, x + dx * size * 1.2, y - dy * size * 1.2);
+  });
+}
+
+function doRenderPreview(){
+  const canvas=$('build3dCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  if(canvas.width!==760||canvas.height!==540){canvas.width=760;canvas.height=540;}
+  ctx.fillStyle='#0f1a14';ctx.fillRect(0,0,canvas.width,canvas.height);
+  if(state.voxelEdit.active && state.voxels){ renderVoxelEditView(ctx, canvas); return; }
+  if(state.edit.active && state.result){ renderEditView(ctx, canvas); return; }
+  if(!state.boxes||state.boxes.blocks.length===0){
+    ctx.fillStyle='#b7cdb9';ctx.font='14px sans-serif';ctx.textAlign='center';
+    ctx.fillText('尚未生成',canvas.width/2,canvas.height/2);ctx.textAlign='left';
+    return;
+  }
+  const blocks=state.boxes.blocks;
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,minZ=Infinity,maxZ=-Infinity;
+  for(const b of blocks){if(b.x<minX)minX=b.x;if(b.x>maxX)maxX=b.x;if(b.y<minY)minY=b.y;if(b.y>maxY)maxY=b.y;if(b.z<minZ)minZ=b.z;if(b.z>maxZ)maxZ=b.z;}
+  const sceneCenter={x:(minX+maxX)/2,y:(minY+maxY)/2,z:(minZ+maxZ)/2};
+  const cp=Math.cos(state.view3d.pitch),sp=Math.sin(state.view3d.pitch);
+  const cy=Math.cos(state.view3d.yaw),sy=Math.sin(state.view3d.yaw);
+  const camDir={x:cp*sy,y:sp,z:cp*cy};
+  const worldUp={x:0,y:1,z:0};
+  let right={x:worldUp.y*camDir.z-worldUp.z*camDir.y,y:worldUp.z*camDir.x-worldUp.x*camDir.z,z:worldUp.x*camDir.y-worldUp.y*camDir.x};
+  const rLen=Math.hypot(right.x,right.y,right.z);
+  if(rLen<0.001)right={x:1,y:0,z:0};
+  else{right.x/=rLen;right.y/=rLen;right.z/=rLen;}
+  const up={x:camDir.y*right.z-camDir.z*right.y,y:camDir.z*right.x-camDir.x*right.z,z:camDir.x*right.y-camDir.y*right.x};
+  const spanX=maxX-minX+2,spanY=maxY-minY+2,spanZ=maxZ-minZ+2;
+  const sceneRadius=Math.sqrt(spanX*spanX+spanY*spanY+spanZ*spanZ)/2+1;
+  const baseScale=Math.min(canvas.width,canvas.height)/(sceneRadius*2.4);
+  const scale=baseScale*state.view3d.zoom;
+  const cw=canvas.width/2,ch=canvas.height/2;
+  function project(wx,wy,wz){
+    const rx=wx-sceneCenter.x,ry=wy-sceneCenter.y,rz=wz-sceneCenter.z;
+    const sx=rx*right.x+ry*right.y+rz*right.z;
+    const sy2=rx*up.x+ry*up.y+rz*up.z;
+    return{x:cw+sx*scale,y:ch-sy2*scale};
+  }
+  const sorted=blocks.map(b=>{
+    const rx=b.x+0.5-sceneCenter.x,ry=b.y+0.5-sceneCenter.y,rz=b.z+0.5-sceneCenter.z;
+    return{...b,depth:rx*camDir.x+ry*camDir.y+rz*camDir.z};
+  }).sort((a,b)=>a.depth-b.depth);
+  const faceList=[];
+  if(camDir.x>0)faceList.push({axis:'x',sign:1,shade:0.72});
+  if(camDir.x<0)faceList.push({axis:'x',sign:-1,shade:0.55});
+  if(camDir.y>0)faceList.push({axis:'y',sign:1,shade:1.0});
+  if(camDir.y<0)faceList.push({axis:'y',sign:-1,shade:0.45});
+  if(camDir.z>0)faceList.push({axis:'z',sign:1,shade:0.85});
+  if(camDir.z<0)faceList.push({axis:'z',sign:-1,shade:0.6});
+  let dMin=Infinity,dMax=-Infinity;
+  if(state.view3d.depthMode){
+    for(const b of sorted){if(b.depth<dMin)dMin=b.depth;if(b.depth>dMax)dMax=b.depth;}
+    if(!isFinite(dMin)){dMin=0;dMax=1;}
+  }
+  const dRange=Math.max(1e-6,dMax-dMin);
+  ctx.lineWidth=0.5;ctx.strokeStyle='rgba(0,0,0,0.35)';ctx.lineJoin='round';
+  for(const b of sorted){
+    let depthShade=1;
+    if(state.view3d.depthMode){const tz=(b.depth-dMin)/dRange;depthShade=1.3-tz*0.85;}
+    for(const f of faceList){
+      const pts=getFacePoints(b,f.axis,f.sign);
+      const p0=project(pts[0].x,pts[0].y,pts[0].z);
+      const p1=project(pts[1].x,pts[1].y,pts[1].z);
+      const p2=project(pts[2].x,pts[2].y,pts[2].z);
+      const p3=project(pts[3].x,pts[3].y,pts[3].z);
+      ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p3.x,p3.y);ctx.closePath();
+      ctx.fillStyle=shadeHex(b.hex,f.shade*depthShade);ctx.fill();ctx.stroke();
+    }
+  }
+  drawGizmo(ctx, 60, canvas.height - 60, 30, right, up, camDir);
+  
+  ctx.fillStyle='#f2d27a';ctx.font='bold 11px monospace';
+  ctx.fillText('Yaw: '+Math.round(state.view3d.yaw*180/Math.PI)+'°',12,20);
+  ctx.fillText('Pitch: '+Math.round(state.view3d.pitch*180/Math.PI)+'°',12,36);
+  ctx.fillText('Zoom: '+state.view3d.zoom.toFixed(2)+'×',12,52);
+  if(state.view3d.depthMode){ctx.fillStyle='#58a6ff';ctx.fillText('🔵 深度著色',12,68);}
+  
+  ctx.fillStyle='#b7cdb9';ctx.font='11px sans-serif';
+  const info=`方塊 ${blocks.length.toLocaleString()} · D=${state.box.depth} · 厚=${state.box.thickness}${state.relief.enabled?' · 🗿':''}`;
+  ctx.fillText(info,canvas.width-ctx.measureText(info).width-12,20);
+  
+  const rangeInfo = `X: ${minX}~${maxX} | Y: ${minY}~${maxY} | Z: ${minZ}~${maxZ}`;
+  ctx.fillStyle='#ffd54a';
+  ctx.fillText(rangeInfo, canvas.width-ctx.measureText(rangeInfo).width-12, 38);
+}
+
+// ============ 像素編輯 ============
+function getEditLayout(){
+  const canvas=$('build3dCanvas');
+  const {W,H}=state.result;
+  const pad=1;
+  const availW=canvas.width-40;
+  const availH=canvas.height-100;
+  const cell=Math.max(3, Math.min(Math.floor(availW/(W+pad*2)),Math.floor(availH/(H+pad*2))));
+  const gw=(W+pad*2)*cell, gh=(H+pad*2)*cell;
+  return {cell, ox:(canvas.width-gw)/2, oy:(canvas.height-gh)/2+18, pad, W, H};
+}
+function getCanvasMouse(e){
+  const c=$('build3dCanvas');
+  const r=c.getBoundingClientRect();
+  const sx=c.width/r.width, sy=c.height/r.height;
+  return {mx:(e.clientX-r.left)*sx, my:(e.clientY-r.top)*sy};
+}
+function canvasToPixel(mx,my){
+  if(!state.result)return null;
+  const L=getEditLayout();
+  const px=Math.floor((mx-L.ox)/L.cell)-L.pad;
+  const py=Math.floor((my-L.oy)/L.cell)-L.pad;
+  if(px<0||px>=L.W||py<0||py>=L.H)return null;
+  return {px, py};
+}
+function renderEditView(ctx, canvas){
+  ctx.fillStyle='#0f1a14';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const L=getEditLayout();
+  const {W,H}=state.result;
+  const pixels=getEditPixels();
+  const sideLabel=state.editSide==='back'?'背面':'正面';
+  ctx.fillStyle='#f2d27a';ctx.font='bold 13px monospace';ctx.textAlign='left';
+  ctx.fillText(`✏️ 編輯${sideLabel} — 點擊/拖曳擦除`, 16, 24);
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){
+    const x=L.ox+(px+L.pad)*L.cell, y=L.oy+(py+L.pad)*L.cell;
+    const p=pixels[py][px];
+    if(p) ctx.fillStyle=p.hex;
+    else ctx.fillStyle=((px+py)&1)?'#1b2d21':'#222e42';
+    ctx.fillRect(x,y,L.cell,L.cell);
+  }
+  if(L.cell>=6){
+    ctx.strokeStyle='rgba(0,0,0,0.25)';ctx.lineWidth=0.5;
+    const x0=L.ox+L.pad*L.cell, y0=L.oy+L.pad*L.cell;
+    const x1=x0+W*L.cell, y1=y0+H*L.cell;
+    for(let i=0;i<=W;i++){const x=x0+i*L.cell+0.5;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();}
+    for(let j=0;j<=H;j++){const y=y0+j*L.cell+0.5;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();}
+  }
+  ctx.strokeStyle='#3d5a46';ctx.lineWidth=1;
+  ctx.strokeRect(L.ox+L.pad*L.cell-0.5,L.oy+L.pad*L.cell-0.5,W*L.cell+1,H*L.cell+1);
+  if(state.edit.hover){
+    const {px,py}=state.edit.hover;
+    if(px>=0&&px<W&&py>=0&&py<H){
+      const x=L.ox+(px+L.pad)*L.cell, y=L.oy+(py+L.pad)*L.cell;
+      ctx.strokeStyle='#ffd54a';ctx.lineWidth=2;
+      ctx.strokeRect(x+1,y+1,L.cell-2,L.cell-2);
+    }
+  }
+  ctx.fillStyle='#b7cdb9';ctx.font='11px sans-serif';
+  const undoN=state.edit.undoStack.length;
+  ctx.fillText(`格 ${L.cell}px · 尺寸 ${W}×${H} · 可撤銷 ${undoN} 步`, 16, canvas.height-14);
+}
+function eraseAt(e){
+  const {mx,my}=getCanvasMouse(e);
+  const cell=canvasToPixel(mx,my);
+  if(!cell)return;
+  const {px,py}=cell;
+  if(state.edit.lastCell && state.edit.lastCell.px===px && state.edit.lastCell.py===py)return;
+  state.edit.lastCell={px,py};
+  const pixels=getEditPixels();
+  const p=pixels[py][px];
+  if(!p) return;
+  state.edit.undoStack.push({side:state.editSide, px, py, hex:p.hex, code:p.code, name:p.name});
+  pixels[py][px]=null;
+  state.pixelsVersion++;
+  state.edit.dirty=true;
+  scheduleRebuildFromEdit();
+}
+function scheduleRebuildFromEdit(){
+  updateEditButtons();
+  if(state.edit.rafPending)return;
+  state.edit.rafPending=true;
+  requestAnimationFrame(()=>{state.edit.rafPending=false;doRenderPreview();});
+}
+function updateEditButtons(){
+  const n=state.edit.undoStack.length;
+  const btn=$('undoEditBtn');
+  if(btn){btn.disabled=n===0;btn.textContent=`↩️ 撤銷 (${n})`;}
+}
+function handleEditStart(e){
+  e.preventDefault();
+  try{ $('build3dCanvas').setPointerCapture(e.pointerId); }catch(_){}
+  state.edit.drawing=true;
+  state.edit.lastCell=null;
+  eraseAt(e);
+}
+function handleEditMove(e){
+  const {mx,my}=getCanvasMouse(e);
+  state.edit.hover=canvasToPixel(mx,my);
+  if(!state.edit.drawing){ doRenderPreview(); return; }
+  eraseAt(e);
+}
+function handleEditEnd(e){
+  state.edit.drawing=false;
+  state.edit.lastCell=null;
+  try{ $('build3dCanvas').releasePointerCapture(e.pointerId); }catch(_){}
+  if(state.edit.dirty){ state.edit.dirty=false; rebuildBox(); }
+}
+function undoEdit(){
+  if(state.edit.undoStack.length===0)return;
+  const last=state.edit.undoStack.pop();
+  const target = last.side === 'back' ? state.result.pixelsBack : state.result.pixels;
+  target[last.py][last.px]={hex:last.hex, code:last.code, name:last.name};
+  state.pixelsVersion++;
+  rebuildBox();
+  updateEditButtons();
+  toast('已撤銷 1 格');
+}
+function resetAllPixelEdits(){
+  if(!state._origPixels || !state._origPixelsBack || !state.result) return;
+  if(state.edit.undoStack.length===0){ toast('沒有可還原的編輯'); return; }
+  if(!confirm('還原正面與背面的所有像素編輯？')) return;
+  state.result.pixels = clonePixelGrid(state._origPixels);
+  state.result.pixelsBack = clonePixelGrid(state._origPixelsBack);
+  state.pixelsVersion++;
+  state.edit.undoStack=[];
+  rebuildBox();
+  updateEditButtons();
+  toast('已還原全部像素','success');
+}
+function toggleEditMode(){
+  if(!state.result){ toast('請先上傳圖片','error'); return; }
+  if(state.voxelEdit.active){
+    state.voxelEdit.active = false;
+    $('voxelEditBtn').classList.remove('active');
+    $('voxelEditBtn').textContent = '🔧 內部建造';
+    $('voxelBar').classList.add('hidden');
+    $('voxelHintBar').classList.add('hidden');
+  }
+  state.edit.active=!state.edit.active;
+  $('editPixelBtn').classList.toggle('active', state.edit.active);
+  $('editPixelBtn').textContent = state.edit.active ? '✏️ 結束編輯' : '✏️ 編輯像素';
+  $('undoEditBtn').classList.toggle('hidden', !state.edit.active);
+  $('resetPixelsBtn').classList.toggle('hidden', !state.edit.active);
+  $('editHint').classList.toggle('hidden', !state.edit.active);
+  $('sideSwitch').classList.toggle('hidden', !state.edit.active);
+  $('build3dCanvas').classList.toggle('editing', state.edit.active);
+  if(state.edit.active){
+    state.edit.hover=null;
+    updateEditButtons();
+    doRenderPreview();
+    toast('選擇正面/背面，點擊格子擦除');
+  }else{
+    state.edit.hover=null;
+    if(state.edit.dirty){ state.edit.dirty=false; rebuildBox(); }
+    else{ renderPreview(); }
+    toast('已結束編輯');
+  }
+}
+
+// ============ 內部建造 ============
+function getVoxelSliceLayout(){
+  if(!state.boxes) return null;
+  const axis=state.voxelEdit.axis;
+
+  let vMinX=Infinity, vMaxX=-Infinity, vMinY=Infinity, vMaxY=-Infinity, vMinZ=Infinity, vMaxZ=-Infinity;
+  if(state.voxels && state.voxels.size>0){
+    for(const key of state.voxels.keys()){
+      const p = key.split(',');
+      const x=+p[0], y=+p[1], z=+p[2];
+      if(x<vMinX) vMinX=x; if(x>vMaxX) vMaxX=x;
+      if(y<vMinY) vMinY=y; if(y>vMaxY) vMaxY=y;
+      if(z<vMinZ) vMinZ=z; if(z>vMaxZ) vMaxZ=z;
+    }
+    if(!isFinite(vMinX)){ vMinX=0; vMaxX=state.box.depth; vMinY=0; vMaxY=state.boxes.H2-1; vMinZ=0; vMaxZ=state.boxes.W2-1; }
+  } else {
+    vMinX=0; vMaxX=state.box.depth; vMinY=0; vMaxY=state.boxes.H2-1; vMinZ=0; vMaxZ=state.boxes.W2-1;
+  }
+
+  const slice=state.voxelEdit.slice;
+  let colMin,colMax,rowMin,rowMax,colLabel,rowLabel;
+
+  if(axis==='z'){
+    colMin=vMinX; colMax=vMaxX; rowMin=vMinY; rowMax=vMaxY;
+    colLabel='X'; rowLabel='Y';
+  } else if(axis==='y'){
+    colMin=vMinX; colMax=vMaxX; rowMin=vMinZ; rowMax=vMaxZ;
+    colLabel='X'; rowLabel='Z';
+  } else {
+    colMin=vMinZ; colMax=vMaxZ; rowMin=vMinY; rowMax=vMaxY;
+    colLabel='Z'; rowLabel='Y';
+  }
+
+  const cols=colMax-colMin+1, rows=rowMax-rowMin+1;
+  const canvas=$('build3dCanvas');
+  const availW=canvas.width-80, availH=canvas.height-110;
+  const cell=Math.max(3, Math.min(Math.floor(availW/cols),Math.floor(availH/rows)));
+  const gridW=cols*cell, gridH=rows*cell;
+  return {axis, slice, cols, rows, cell, ox:(canvas.width-gridW)/2, oy:(canvas.height-gridH)/2+22,
+          colMin, colMax, rowMin, rowMax, colLabel, rowLabel};
+}
+function sliceCellToWorld(c, r, L){
+  const colVal=L.colMin+c;
+  const rowVal=L.rowMin+(L.rows-1-r);
+  let wx,wy,wz;
+  if(L.axis==='z'){ wx=colVal; wy=rowVal; wz=L.slice; }
+  else if(L.axis==='y'){ wx=colVal; wy=L.slice; wz=rowVal; }
+  else { wx=L.slice; wy=rowVal; wz=colVal; }
+  return {x:wx, y:wy, z:wz};
+}
+function renderVoxelEditView(ctx, canvas){
+  ctx.fillStyle='#0f1a14';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const L=getVoxelSliceLayout();
+  if(!L) return;
+  for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++){
+    const w=sliceCellToWorld(c,r,L);
+    const info=state.voxels.get(w.x+','+w.y+','+w.z);
+    const px=L.ox+c*L.cell, py=L.oy+r*L.cell;
+    if(info) ctx.fillStyle=info.hex;
+    else ctx.fillStyle=((c+r)&1)?'#1b2d21':'#222e42';
+    ctx.fillRect(px,py,L.cell,L.cell);
+  }
+  if(L.cell>=6){
+    ctx.strokeStyle='rgba(0,0,0,0.25)';ctx.lineWidth=0.5;
+    for(let i=0;i<=L.cols;i++){const x=L.ox+i*L.cell+0.5;ctx.beginPath();ctx.moveTo(x,L.oy);ctx.lineTo(x,L.oy+L.rows*L.cell);ctx.stroke();}
+    for(let j=0;j<=L.rows;j++){const y=L.oy+j*L.cell+0.5;ctx.beginPath();ctx.moveTo(L.ox,y);ctx.lineTo(L.ox+L.cols*L.cell,y);ctx.stroke();}
+  }
+  ctx.strokeStyle='#3d5a46';ctx.lineWidth=1;
+  ctx.strokeRect(L.ox-0.5,L.oy-0.5,L.cols*L.cell+1,L.rows*L.cell+1);
+
+  // 绘制坐标刻度
+  if (L.cell >= 4) {
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.font = '10px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    for (let c=0; c<L.cols; c++) {
+      if (c % 5 === 0 || c === L.cols - 1) {
+        ctx.fillText(L.colMin + c, L.ox + c*L.cell + L.cell/2, L.oy - 4);
+      }
+    }
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let r=0; r<L.rows; r++) {
+      const val = L.rowMin + (L.rows - 1 - r);
+      if (r % 5 === 0 || r === L.rows - 1) {
+        ctx.fillText(val, L.ox - 6, L.oy + r*L.cell + L.cell/2);
+      }
+    }
+  }
+
+  ctx.fillStyle='#f2d27a';ctx.font='bold 13px monospace';
+  ctx.fillText(`🔧 內部建造 · ${L.axis.toUpperCase()}=${L.slice}  橫:${L.colLabel} 縱:${L.rowLabel}`, 16, 24);
+  ctx.fillStyle='#b7cdb9';ctx.font='11px sans-serif';
+  ctx.fillText(`共 ${L.cols}×${L.rows} 格 · 體素 ${state.voxels.size.toLocaleString()} · 拖曳以 ${state.voxelEdit.mode==='erase'?'擦除':'填塞'}`, 16, canvas.height-14);
+  if(state.voxelEdit.hover){
+    const {c,r}=state.voxelEdit.hover;
+    if(c>=0&&c<L.cols&&r>=0&&r<L.rows){
+      const px=L.ox+c*L.cell, py=L.oy+r*L.cell;
+      ctx.strokeStyle='#ffd54a';ctx.lineWidth=2;
+      ctx.strokeRect(px+1,py+1,L.cell-2,L.cell-2);
+    }
+  }
+}
+function voxelEditAt(e){
+  const {mx,my}=getCanvasMouse(e);
+  const L=getVoxelSliceLayout();
+  if(!L) return;
+  const c=Math.floor((mx-L.ox)/L.cell);
+  const r=Math.floor((my-L.oy)/L.cell);
+  if(c<0||c>=L.cols||r<0||r>=L.rows) return;
+  const w=sliceCellToWorld(c,r,L);
+  const key=w.x+','+w.y+','+w.z;
+  if(state.voxelEdit.lastKey===key) return;
+  state.voxelEdit.lastKey=key;
+  const cur=state.voxels.get(key);
+  if(state.voxelEdit.mode==='erase'){
+    if(!cur) return;
+    state.voxelEdit.undoStack.push({key, prev:{hex:cur.hex, code:cur.code}});
+    state.voxels.delete(key);
+  } else {
+    if(cur) return;
+    const code = state.voxelEdit.code || 'RED_CONCRETE';
+    const info = findColorByCode(code);
+    state.voxelEdit.undoStack.push({key, prev:null});
+    state.voxels.set(key, {hex: info.hex, code: info.code});
+  }
+  state.voxelEdit.dirty=true;
+  state.boxes.blocks=voxelsToBlocks(state.voxels);
+  updateBoxStats();updateStats();updateBlockList();updatePreviewMeta();syncExportBtn();
+  doRenderPreview();
+  $('voxelUndo').disabled = state.voxelEdit.undoStack.length===0;
+}
+function voxelEditUndo(){
+  if(!state.voxelEdit.undoStack.length) return;
+  const last=state.voxelEdit.undoStack.pop();
+  if(last.prev){state.voxels.set(last.key,{hex:last.prev.hex,code:last.prev.code});}
+  else{state.voxels.delete(last.key);}
+  state.boxes.blocks=voxelsToBlocks(state.voxels);
+  updateBoxStats();updateStats();updateBlockList();updatePreviewMeta();syncExportBtn();
+  $('voxelUndo').disabled = state.voxelEdit.undoStack.length===0;
+  doRenderPreview();
+}
+function toggleVoxelEditMode(){
+  if(!state.result || !state.boxes){ toast('請先轉換圖片','error'); return; }
+  if(state.edit.active){
+    state.edit.active=false;
+    $('editPixelBtn').classList.remove('active');
+    $('editPixelBtn').textContent='✏️ 編輯像素';
+    $('sideSwitch').classList.add('hidden');
+    $('undoEditBtn').classList.add('hidden');
+    $('resetPixelsBtn').classList.add('hidden');
+    $('editHint').classList.add('hidden');
+  }
+  state.voxelEdit.active=!state.voxelEdit.active;
+  $('voxelEditBtn').classList.toggle('active', state.voxelEdit.active);
+  $('voxelEditBtn').textContent = state.voxelEdit.active ? '🔧 結束建造' : '🔧 內部建造';
+  $('voxelBar').classList.toggle('hidden', !state.voxelEdit.active);
+  $('voxelHintBar').classList.toggle('hidden', !state.voxelEdit.active);
+  $('build3dCanvas').classList.toggle('editing', state.voxelEdit.active);
+  if(state.voxelEdit.active){
+    if(!state.voxels) state.voxels=blocksToVoxels(state.boxes.blocks);
+    state.voxelEdit.undoStack=[];
+    state.voxelEdit.dirty=false;
+    $('voxelUndo').disabled=true;
+    updateVoxelSliceRange();
+    doRenderPreview();
+    toast('進入內部建造 · 選軸+層+擦除/填塞 · Esc 退出');
+  }else{
+    renderPreview();
+    if(state.voxelEdit.dirty) toast('內部建造已套用','success');
+    else toast('已結束建造');
+  }
+}
+function updateVoxelSliceRange(){
+  const axis=$('voxelAxis').value;
+  state.voxelEdit.axis=axis;
+
+  let vMinX=Infinity, vMaxX=-Infinity, vMinY=Infinity, vMaxY=-Infinity, vMinZ=Infinity, vMaxZ=-Infinity;
+  if(state.voxels && state.voxels.size>0){
+    for(const key of state.voxels.keys()){
+      const p = key.split(',');
+      const x=+p[0], y=+p[1], z=+p[2];
+      if(x<vMinX) vMinX=x; if(x>vMaxX) vMaxX=x;
+      if(y<vMinY) vMinY=y; if(y>vMaxY) vMaxY=y;
+      if(z<vMinZ) vMinZ=z; if(z>vMaxZ) vMaxZ=z;
+    }
+    if(!isFinite(vMinX)){ vMinX=0; vMaxX=state.box.depth; vMinY=0; vMaxY=state.boxes.H2-1; vMinZ=0; vMaxZ=state.boxes.W2-1; }
+  } else {
+    vMinX=0; vMaxX=state.box.depth; vMinY=0; vMaxY=state.boxes.H2-1; vMinZ=0; vMaxZ=state.boxes.W2-1;
+  }
+
+  let min,max;
+  if(axis==='z'){ min=vMinZ; max=vMaxZ; }
+  else if(axis==='y'){ min=vMinY; max=vMaxY; }
+  else { min=vMinX; max=vMaxX; }
+
+  const slider=$('voxelSlice');
+  slider.min=min; slider.max=max;
+  const mid=Math.round((min+max)/2);
+  state.voxelEdit.slice=mid;
+  slider.value=mid;
+  $('voxelSliceV').textContent=`${mid}/${max}`;
+  
+  // 更新提示栏
+  const L = getVoxelSliceLayout();
+  if (L) {
+    $('voxelHintBar').classList.remove('hidden');
+    let axisName = axis === 'z' ? 'Z (前後)' : axis === 'y' ? 'Y (上下)' : 'X (左右)';
+    $('voxelAxisLabel').textContent = `${axisName} = ${L.slice}`;
+    if (axis === 'z') $('voxelRangeLabel').textContent = `範圍 X: ${L.colMin}~${L.colMax} | Y: ${L.rowMin}~${L.rowMax}`;
+    else if (axis === 'y') $('voxelRangeLabel').textContent = `範圍 X: ${L.colMin}~${L.colMax} | Z: ${L.rowMin}~${L.rowMax}`;
+    else $('voxelRangeLabel').textContent = `範圍 Z: ${L.colMin}~${L.colMax} | Y: ${L.rowMin}~${L.rowMax}`;
+  } else {
+    $('voxelHintBar').classList.add('hidden');
+  }
+
+  doRenderPreview();
+  if(state.statScope === 'slice') updateStats(), updateBlockList();
+}
+
+// ============ 2D 預覽 / 統計 ============
+function getActiveBlocksForStats() {
+  if (state.statScope === 'slice' && state.voxelEdit.active) {
+    const L = getVoxelSliceLayout();
+    if (L) {
+      return state.boxes.blocks.filter(b => {
+        if (L.axis === 'z') return b.z === L.slice;
+        if (L.axis === 'y') return b.y === L.slice;
+        if (L.axis === 'x') return b.x === L.slice;
+        return false;
+      });
+    }
+  }
+  return state.boxes ? state.boxes.blocks : [];
+}
+
+function renderResult(W,H,pixels){
+  const rc=$('resultCanvas');
+  if(!rc) return;
+  const maxD=460,scale=Math.max(1,Math.min(16,Math.floor(maxD/Math.max(W,H))));
+  const c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;
+  const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  for(let y=0;y<H;y++)for(let x2=0;x2<W;x2++){
+    const p=pixels[y][x2];if(!p)continue;
+    x.fillStyle=p.hex;x.fillRect(x2*scale,y*scale,scale,scale);
+  }
+  rc.width=c.width;rc.height=c.height;
+  rc.getContext('2d').drawImage(c,0,0);
+}
+function drawOriginal(img){
+  if(!img)return;
+  const oc=$('origCanvas');if(!oc) return;
+  const maxW=280,ratio=Math.min(maxW/img.width,1);
+  oc.width=Math.max(1,Math.round(img.width*ratio));
+  oc.height=Math.max(1,Math.round(img.height*ratio));
+  const c=oc.getContext('2d'),cw=10;
+  for(let y=0;y<oc.height;y+=cw)for(let x=0;x<oc.width;x+=cw){
+    c.fillStyle=((x/cw+y/cw)%2===0)?'#2a2a2a':'#1a1a1a';
+    c.fillRect(x,y,cw,cw);
+  }
+  c.imageSmoothingEnabled=true;c.drawImage(img,0,0,oc.width,oc.height);
+}
+
+function updateStats(){
+  if(!state.boxes){
+    $('statTotal').textContent='—';$('statColors').textContent='—';$('statsDetail').innerHTML='';return;
+  }
+  const activeBlocks = getActiveBlocksForStats();
+  const c={};
+  for(const b of activeBlocks){const k=b.hex.toUpperCase();c[k]=(c[k]||0)+1;}
+  const sorted=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  $('statTotal').textContent=activeBlocks.length;
+  $('statTotal').className=activeBlocks.length>CONFIG.MAX_BLOCKS?'warn':'';
+  $('statColors').textContent=sorted.length;
+  let h='';
+  sorted.forEach(([hex,n])=>{
+    const info=findColorByHex(hex);
+    h+=`<div class="stat-row"><span class="sw" style="background:${hex}"></span><span class="n" style="color:#fff8ec">${esc(info?info.name:hex)}</span><span class="c">×${n}</span></div>`;
+  });
+  $('statsDetail').innerHTML=h;
+}
+function updateBlockList(){
+  const listEl=$('blockList');
+  if(!state.boxes){listEl.innerHTML='<div class="empty-list">尚未生成</div>';return;}
+  
+  if (state.statScope === 'slice' && state.voxelEdit.active) {
+    const L = getVoxelSliceLayout();
+    $('blockListTitle').textContent = L ? `🧱 切片 ${L.axis.toUpperCase()}=${L.slice}` : '🧱 使用方塊';
+  } else {
+    $('blockListTitle').textContent = '🧱 使用方塊';
+  }
+
+  const activeBlocks = getActiveBlocksForStats();
+  const counts={};
+  for(const b of activeBlocks){
+    const k=b.code||b.hex.toUpperCase();
+    if(!counts[k]){
+      const info=findColorByCode(b.code)||findColorByHex(b.hex);
+      counts[k]={count:0,code:info?info.code:k,name:info?info.name:'',hex:b.hex};
+    }
+    counts[k].count++;
+  }
+  let items=Object.values(counts);
+  const sortMode=$('sortSelect').value;
+  if(sortMode==='count')items.sort((a,b)=>b.count-a.count);
+  else if(sortMode==='id')items.sort((a,b)=>(a.code||'').localeCompare(b.code||''));
+  else items.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  listEl.innerHTML='';
+  if(!items.length){listEl.innerHTML='<div class="empty-list">無使用色</div>';return;}
+  items.forEach(it=>{
+    const d=document.createElement('div');
+    d.className='block-item';
+    d.innerHTML=`<div class="swatch" style="background:${it.hex}"></div><div class="info"><div class="id">${esc(it.code)}</div><div class="name">${esc(it.name)}</div></div><div class="count">×${it.count}</div>`;
+    listEl.appendChild(d);
+  });
+}
+
+// ============ 浮雕 UI ============
+function collectUsedColors(){
+  if(!state.result)return[];
+  const map={};
+  const both=(state.result.pixels||[]).concat(state.result.pixelsBack||[]);
+  for(const row of both)for(const p of row){
+    if(!p)continue;
+    if(!map[p.code])map[p.code]={code:p.code,name:p.name,hex:p.hex,count:0};
+    map[p.code].count++;
+  }
+  return Object.values(map);
+}
+function updateReliefUI(){
+  const list=$('reliefColorList');if(!list)return;
+  if(!state.result){list.innerHTML='<div class="empty-list">請先轉換圖片</div>';$('reliefColorCount').textContent='0 色';return;}
+  const items=collectUsedColors().sort((a,b)=>b.count-a.count);
+  $('reliefColorCount').textContent=items.length+' 色';
+  list.innerHTML='';
+  items.forEach(c=>{
+    const thick=getReliefThickness(c.code)||state.relief.defaultThickness;
+    const div=document.createElement('div');div.className='relief-item';
+    div.innerHTML=`<div class="sw" style="background:${c.hex}"></div><div class="nm"><b>${esc(c.code)}</b>${esc(c.name||'')} ×${c.count}</div><input type="number" min="1" max="8" step="1" value="${thick}">`;
+    const input=div.querySelector('input');
+    input.addEventListener('change',e=>{
+      let v=parseInt(e.target.value,10);
+      if(isNaN(v)||v<1)v=1; if(v>8)v=8;
+      e.target.value=v;
+      state.relief.thickness[c.code]=v;
+      rebuildBox();
+    });
+    list.appendChild(div);
+  });
+}
+function applyReliefAuto(mode){
+  if(!state.result)return;
+  const items=collectUsedColors();
+  if(!items.length)return;
+  const counts=items.map(x=>x.count);
+  const maxC=Math.max.apply(null,counts),minC=Math.min.apply(null,counts);
+  const range=Math.max(1,maxC-minC);
+  items.forEach(c=>{
+    if(mode==='one'){state.relief.thickness[c.code]=1;return;}
+    const rgb=hexToRgb(c.hex);
+    const mx=Math.max(rgb.r,rgb.g,rgb.b)/255;
+    const mn=Math.min(rgb.r,rgb.g,rgb.b)/255;
+    const lum=(0.2126*rgb.r+0.7152*rgb.g+0.0722*rgb.b)/255;
+    const sat=mx===0?0:(mx-mn)/mx;
+    let v=1;
+    if(mode==='brightness-dark')v=Math.round((1-lum)*5);
+    else if(mode==='brightness-light')v=Math.round(lum*5);
+    else if(mode==='saturation')v=Math.round(sat*5);
+    else if(mode==='count')v=(maxC===minC)?3:Math.round((1-(c.count-minC)/range)*5);
+    state.relief.thickness[c.code]=Math.max(1,Math.min(8,v));
+  });
+  updateReliefUI();
+  rebuildBox();
+  toast('已套用快速浮雕設定','success');
+}
+
+// ============ PY 段落生成器 ============
+function _pyStart(){return '    # ① 起始點：腳下放紅方塊（結果可重現）\n    blocks.place(RED_CONCRETE, positions.add(pPos, pos(0, -1, 0)))\n';}
+function _pyEnv(){return '    # ② 環境設定：白天 + 晴天 + 關閉晝夜\n    player.execute("gamerule doDaylightCycle false")\n    player.execute("weather clear")\n    player.execute("time set 6000")\n';}
+function _pyEnd(){
+  let out='    # ⑥ 收尾\n';
+  out+='    player.execute(\"gamerule doDaylightCycle true\")\n';
+  out+='    player.say(\"✅ 建造完成！\")\n';
+  return out;
+}
+
+// ============ .py 導出 ============
+function buildPyData(){
+  if(!state.voxels || state.voxels.size === 0) return null;
+  const W2 = state.boxes.W2;
+  const H2 = state.boxes.H2;
+  const depth = state.box.depth;
+  const isEW = state.box.orientation === 'EW';
+
+  function mergeMap2D(map){
+    const visited = new Set();
+    const rects = [];
+    const keys = Array.from(map.keys()).sort((a,b)=>a-b);
+    for(const k of keys){
+      if(visited.has(k)) continue;
+      const [x,y] = [k % W2, Math.floor(k / W2)];
+      const code = map.get(k);
+      let w = 1;
+      while(true){
+        if (x + w >= W2) break;
+        const nk = y*W2 + (x+w);
+        if(!map.has(nk) || map.get(nk) !== code || visited.has(nk)) break;
+        w++;
+      }
+      let h = 1;
+      outer: while(true){
+        if (y + h >= H2) break outer;
+        for(let i = 0; i < w; i++){
+          const nk = (y+h)*W2 + (x+i);
+          if(!map.has(nk) || map.get(nk) !== code || visited.has(nk)) break outer;
+        }
+        h++;
+      }
+      for(let dy = 0; dy < h; dy++)
+        for(let dx = 0; dx < w; dx++)
+          visited.add((y+dy)*W2 + (x+dx));
+      rects.push({ x, y, w, h, code });
+    }
+    return rects;
+  }
+
+  const layers = [];
+  
+  if (isEW) {
+    // 東西向：按 X 軸分層
+    const byX = new Map();
+    for(const [key, info] of state.voxels){
+      const p = key.split(',');
+      const x = +p[0], y = +p[1], z = +p[2];
+      if(!byX.has(x)) byX.set(x, new Map());
+      const code = info.code || hexToConst(info.hex);
+      byX.get(x).set(y * W2 + z, code);
+    }
+    const sortedX = Array.from(byX.keys()).sort((a,b)=>a-b);
+    for(const x of sortedX){
+      layers.push({ axisVal: x, rects: mergeMap2D(byX.get(x)) });
+    }
+  } else {
+    // 南北向：按 Z 軸分層
+    const byZ = new Map();
+    for(const [key, info] of state.voxels){
+      const p = key.split(',');
+      const x = +p[0], y = +p[1], z = +p[2];
+      if(!byZ.has(z)) byZ.set(z, new Map());
+      const code = info.code || hexToConst(info.hex);
+      byZ.get(z).set(y * W2 + x, code);
+    }
+    const sortedZ = Array.from(byZ.keys()).sort((a,b)=>a-b);
+    for(const z of sortedZ){
+      layers.push({ axisVal: z, rects: mergeMap2D(byZ.get(z)) });
+    }
+  }
+
+  const om = 'build';
+
+  const lines = [];
+  lines.push('# Minecraft Education - MakeCode Python');
+  lines.push(`# 🏗️ 雙面連結盒子 · D=${depth} · 厚度=${state.box.thickness}`);
+  lines.push(`# 📝 標題: ${state.title || '未命名作品'}`);
+  lines.push(`# 外徑 ${W2}x${H2} · 總方塊 ${state.voxels.size}`);
+  lines.push('# 輸出模式：🔨 純建造');
+  lines.push('');
+  lines.push('def on_build_art(num1: int, num2: int, num3: int):');
+  lines.push('    player.say("🎄 開始建造！")');
+  lines.push('    pPos = player.position()');
+  lines.push('');
+  lines.push(_pyStart());
+  lines.push(_pyEnv());
+
+  {
+    lines.push('    # ③ 建造');
+    lines.push('    player.say("Building...")');
+    let cnt = 0;
+    const speed = SPEED_PRESETS[state.speedMode] || SPEED_PRESETS.medium;
+    for(const L of layers){
+      lines.push(`    # ${isEW ? 'X' : 'Z'} = ${L.axisVal}`);
+      for(const r of L.rects){
+        if (isEW) {
+          lines.push(`    blocks.fill(${r.code}, positions.add(pPos, pos(${L.axisVal}, ${r.y}, ${r.x})), positions.add(pPos, pos(${L.axisVal}, ${r.y + r.h - 1}, ${r.x + r.w - 1})), FillOperation.REPLACE)`);
+        } else {
+          lines.push(`    blocks.fill(${r.code}, positions.add(pPos, pos(${r.x}, ${r.y}, ${L.axisVal})), positions.add(pPos, pos(${r.x + r.w - 1}, ${r.y + r.h - 1}, ${L.axisVal})), FillOperation.REPLACE)`);
+        }
+        cnt++;
+        if(cnt % speed.batch === 0) lines.push(`    loops.pause(${speed.pause})`);
+      }
+    }
+    lines.push('    player.say("Build done!")');
+    lines.push('');
+  }
+
+  lines.push(_pyEnd());
+
+  const extra = [];
+  if ($('cmdView').checked){
+    extra.push('def on_view(num1: int, num2: int, num3: int):');
+    extra.push('    pPos = player.position()');
+    extra.push('    player.say("Origin marked!")');
+    extra.push(`    blocks.place(GLOWSTONE, positions.add(pPos, pos(0, 0, 0)))`);
+    extra.push(`    blocks.place(GLOWSTONE, positions.add(pPos, pos(${W2-1}, 0, 0)))`);
+    extra.push(`    blocks.place(GLOWSTONE, positions.add(pPos, pos(0, ${H2-1}, 0)))`);
+    extra.push(`    blocks.place(GLOWSTONE, positions.add(pPos, pos(${W2-1}, ${H2-1}, 0)))`);
+    extra.push(`    blocks.place(GLOWSTONE, positions.add(pPos, pos(0, 0, ${depth})))`);
+    extra.push(`    blocks.place(GLOWSTONE, positions.add(pPos, pos(${W2-1}, ${H2-1}, ${depth})))`);
+    extra.push('    player.say("Area marked!")');
+    extra.push('player.on_chat("view", on_view)');
+    extra.push('');
+  }
+  if ($('cmdClear').checked){
+    extra.push('def on_clear(num1: int, num2: int, num3: int):');
+    extra.push('    pPos = player.position()');
+    extra.push(`    fp = positions.add(pPos, pos(-1, -1, -1))`);
+    extra.push(`    tp = positions.add(pPos, pos(${W2}, ${H2}, ${depth+1}))`);
+    extra.push('    blocks.fill(AIR, fp, tp, FillOperation.REPLACE)');
+    extra.push('    player.say("Cleared!")');
+    extra.push('player.on_chat("clear", on_clear)');
+    extra.push('');
+  }
+  if ($('cmdSetup').checked){
+    extra.push('def on_setup(num1: int, num2: int, num3: int):');
+    extra.push('    gameplay.time_set(MIDNIGHT)');
+    extra.push('    gameplay.set_weather(Weather.Clear)');
+    extra.push('    gameplay.set_game_rule(DAYLIGHT_CYCLE, False)');
+    extra.push('    gameplay.set_game_rule(WEATHER_CYCLE, False)');
+    extra.push('    gameplay.set_game_rule(MOB_SPAWNING, False)');
+    extra.push('    player.say("Env ready!")');
+    extra.push('player.on_chat("setup", on_setup)');
+    extra.push('');
+  }
+  if (extra.length) lines.push(...extra);
+
+  if ($('cmdDraw').checked) {
+    lines.push('player.on_chat("build_art", on_build_art)');
+  }
+
+  const totalRects = layers.reduce((s,L)=>s+L.rects.length,0);
+  return {py:lines.join('\n'), totalRects, filename:`mc-box-${safeFilename(state.title)}-${W2}x${H2}-D${depth}-${om}.py`};
+}
+
+function updatePreviewMeta(){
+  const el = $('previewMeta');
+  if(!el) return;
+  if(!state.result){ el.textContent = '—'; return; }
+  const total = state.boxes ? state.boxes.blocks.length : 0;
+  const warn = total > CONFIG.MAX_BLOCKS;
+  el.innerHTML = `方塊 <b>${total.toLocaleString()}</b> · 原圖 <b>${state.result.W}×${state.result.H}</b> · ${warn ? `<span style="color:#e74c3c">⚠️ 超過 ${CONFIG.MAX_BLOCKS.toLocaleString()}</span>` : '✅'}`;
+}
+function syncExportBtn(){
+  const can=!!state.boxes&&state.boxes.blocks.length>0;
+  $('showPyBtn').disabled=!can;
+  $('exportPy').disabled=!can;
+  updateExportButtons();
+}
+
+// ============ 標題 / 藍圖 / JSON ============
+function safeFilename(s){
+  return (s || 'untitled').toString()
+    .replace(/[<>:"/\\|?*\x00-\x1F]/g, '_')
+    .replace(/\s+/g, '_').slice(0, 60) || 'untitled';
+}
+function syncTitle(){
+  const v = $('titleInput').value.trim();
+  state.title = v || '未命名作品';
+  return state.title;
+}
+function buildBlueprintCanvas(){
+  if(!state.result) return null;
+  const { W, H, pixels } = state.result;
+  const cell = Math.max(8, Math.min(28, Math.floor(960 / Math.max(W, H))));
+  const pad = 20, titleH = 44, footerH = 26;
+  const c = document.createElement('canvas');
+  c.width = W * cell + pad * 2;
+  c.height = H * cell + pad * 2 + titleH + footerH;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#0f1a14';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#f2d27a';
+  ctx.font = 'bold 18px "Noto Sans TC", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(state.title || '未命名作品', c.width / 2, pad + 4);
+  const ox = pad, oy = pad + titleH;
+  for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+    const p = pixels[y][x];
+    if(p) ctx.fillStyle = p.hex;
+    else  ctx.fillStyle = ((x + y) & 1) ? '#1b2d21' : '#222e42';
+    ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
+  }
+  ctx.strokeStyle = '#3d5a46'; ctx.lineWidth = 1;
+  ctx.strokeRect(ox - 0.5, oy - 0.5, W * cell + 1, H * cell + 1);
+  ctx.fillStyle = '#b7cdb9';
+  ctx.font = '11px "Courier New", monospace';
+  ctx.textBaseline = 'middle';
+  const total = state.boxes ? state.boxes.blocks.length : 0;
+  const meta = `${W}×${H} · D=${state.box.depth} · 厚=${state.box.thickness} · ${total.toLocaleString()} 方塊`;
+  ctx.fillText(meta, c.width / 2, c.height - pad - footerH / 2 + 4);
+  return c;
+}
+function exportBlueprintPng(){
+  const c = buildBlueprintCanvas();
+  if(!c){ toast('請先上傳圖片或匯入 JSON', 'error'); return; }
+  const name = `mc-blueprint-${safeFilename(state.title)}-${state.result.W}x${state.result.H}.png`;
+  const a = document.createElement('a');
+  a.download = name; a.href = c.toDataURL('image/png'); a.click();
+  toast('已下載藍圖：' + name, 'success');
+}
+function buildJsonData(){
+  if(!state.result) return null;
+  const { W, H, pixels } = state.result;
+  return {
+    format: 'mc-double-face-box',
+    version: '2.3',
+    title: state.title || '未命名作品',
+    createdAt: new Date().toISOString(),
+    W, H,
+    pixels: pixels.map(row => row.map(p => p ? { hex: p.hex, code: p.code } : null)),
+    pixelsBack: state.result.pixelsBack.map(row => row.map(p => p ? { hex: p.hex, code: p.code } : null)),
+    box: {
+      depth: state.box.depth,
+      thickness: state.box.thickness,
+      sideColor: state.box.sideColor,
+      solidCode: state.box.solidCode,
+      solidColor: findColorByCode(state.box.solidCode)?.hex || '#7F7F7F',
+      orientation: state.box.orientation,
+    },
+    midLayer: { mode: state.midLayer.mode, z: state.midLayer.z },
+    relief: {
+      enabled: state.relief.enabled,
+      defaultThickness: state.relief.defaultThickness,
+      thickness: { ...state.relief.thickness },
+    },
+    chromaKey: {
+      enabled: state.greenKeyEnabled,
+      hex: state.chromaHex,
+      tolerance: state.greenTolerance,
+      feather: state.greenFeather,
+      erode: state.greenErode,
+      spill: state.greenSpill,
+    },
+    voxels: state.voxels ? Array.from(state.voxels.entries()).map(([k,v]) => ({k, hex:v.hex, code:v.code})) : null,
+  };
+}
+function exportJson(){
+  const data = buildJsonData();
+  if(!data){ toast('請先上傳圖片或匯入 JSON', 'error'); return; }
+  const name = `mc-box-${safeFilename(state.title)}-${data.W}x${data.H}.json`;
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.download = name; a.href = URL.createObjectURL(blob); a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast('已下載 JSON：' + name, 'success');
+}
+function clampInt(v, min, max, def){
+  const n = parseInt(v, 10);
+  if(isNaN(n)) return def;
+  return Math.max(min, Math.min(max, n));
+}
+async function importJsonFile(file){
+  if(!file) return;
+  let data;
+  try { data = JSON.parse(await file.text()); }
+  catch(e){ toast('JSON 解析失敗：' + e.message, 'error'); return; }
+  if(!data || typeof data !== 'object'){ toast('無效的 JSON', 'error'); return; }
+  if(!Array.isArray(data.pixels)){ toast('JSON 缺少 pixels 欄位', 'error'); return; }
+  const H = data.H || data.pixels.length;
+  const W = data.W || (data.pixels[0] ? data.pixels[0].length : 0);
+  if(!W || !H){ toast('JSON 尺寸無效', 'error'); return; }
+  if(data.pixels.length !== H){ toast(`pixels 行數 ${data.pixels.length} 與 H=${H} 不符`, 'error'); return; }
+
+  function parseRow(row, W){
+    const newRow = [];
+    for(let x = 0; x < W; x++){
+      const p = row[x];
+      if(!p){ newRow.push(null); continue; }
+      const hex = (p.hex || '').toUpperCase();
+      const code = p.code || (hex ? (findColorByHex(hex)?.code || '') : '');
+      const info = code ? findColorByCode(code) : null;
+      newRow.push({
+        hex: hex || (info ? info.hex : '#888888'),
+        code: code || (info ? info.code : ''),
+        name: info ? info.name : '',
+      });
+    }
+    return newRow;
+  }
+  const pixels = [];
+  for(let y = 0; y < H; y++) pixels.push(parseRow(data.pixels[y] || [], W));
+  let pixelsBack;
+  if(Array.isArray(data.pixelsBack)){
+    pixelsBack = [];
+    for(let y = 0; y < H; y++) pixelsBack.push(parseRow(data.pixelsBack[y] || [], W));
+  } else {
+    pixelsBack = clonePixelGrid(pixels);
+  }
+
+  state.result = { W, H, pixels, pixelsBack };
+  state._origPixels = clonePixelGrid(pixels);
+  state._origPixelsBack = clonePixelGrid(pixelsBack);
+  state.pixelsVersion++;
+  state.voxels = null;
+  state.edit.active = false;
+  state.edit.undoStack = [];
+  state.edit.hover = null;
+  state.edit.dirty = false;
+  state.voxelEdit.active = false;
+
+  if(data.box && typeof data.box === 'object'){
+    const b = data.box;
+    state.box.depth = clampInt(b.depth, 2, 64, 16);
+    state.box.thickness = clampInt(b.thickness, 1, 3, 1);
+    state.box.sideColor = ['edge','solid','avg'].includes(b.sideColor) ? b.sideColor : 'edge';
+    state.box.orientation = ['NS','EW'].includes(b.orientation) ? b.orientation : 'EW';
+    if (typeof b.solidCode === 'string' && ALL_BLOCKS.some(x => x.code === b.solidCode)) {
+      state.box.solidCode = b.solidCode;
+    } else if (typeof b.solidColor === 'string' && /^#[0-9A-F]{6}$/i.test(b.solidColor)) {
+      state.box.solidCode = hexToConst(b.solidColor);
+    } else {
+      state.box.solidCode = 'GRAY_CONCRETE';
+    }
+    $('boxDepth').value = state.box.depth;
+    $('boxDepthV').textContent = state.box.depth;
+    $('boxThickness').value = state.box.thickness;
+    $('boxThicknessV').textContent = state.box.thickness;
+    $('boxSideColor').value = state.box.sideColor;
+    $('boxOrientation').value = state.box.orientation;
+    if($('boxSolidCode')) $('boxSolidCode').value = state.box.solidCode;
+    $('midLayerZ').max = Math.max(1, state.box.depth - 1);
+  }
+  if(data.midLayer && typeof data.midLayer === 'object'){
+    state.midLayer.mode = ['none','plug','fill'].includes(data.midLayer.mode) ? data.midLayer.mode : 'none';
+    state.midLayer.z = clampInt(data.midLayer.z, 1, Math.max(1, state.box.depth - 1), Math.max(1, Math.floor(state.box.depth/2)));
+    $('midLayerMode').value = state.midLayer.mode;
+    $('midLayerZ').value = state.midLayer.z;
+    $('midLayerZV').textContent = state.midLayer.z;
+  }
+  if(data.relief && typeof data.relief === 'object'){
+    state.relief.enabled = !!data.relief.enabled;
+    state.relief.defaultThickness = clampInt(data.relief.defaultThickness, 1, 8, 1);
+    state.relief.thickness = {};
+    if(data.relief.thickness && typeof data.relief.thickness === 'object'){
+      for(const [k, v] of Object.entries(data.relief.thickness)){
+        const n = parseInt(v, 10);
+        if(!isNaN(n)) state.relief.thickness[k] = clampInt(n, 1, 8, 1);
+      }
+    }
+    $('reliefEnabled').checked = state.relief.enabled;
+    $('reliefPanel').classList.toggle('hidden', !state.relief.enabled);
+    $('reliefDefault').value = state.relief.defaultThickness;
+    $('reliefGlobalThick').value = state.relief.defaultThickness;
+    $('reliefGlobalThickVal').textContent = state.relief.defaultThickness;
+  }
+  if(data.chromaKey && typeof data.chromaKey === 'object'){
+    const ck = data.chromaKey;
+    state.greenKeyEnabled = !!ck.enabled;
+    if(typeof ck.hex === 'string' && /^#[0-9A-F]{6}$/i.test(ck.hex)){
+      state.chromaHex = ck.hex.toUpperCase();
+      $('chromaColorPicker').value = state.chromaHex;
+      $('chromaHex').value = state.chromaHex;
+    }
+    if(typeof ck.tolerance === 'number'){
+      state.greenTolerance = clampInt(ck.tolerance, 5, 180, 30);
+      $('greenTolerance').value = state.greenTolerance;
+      $('greenToleranceVal').textContent = state.greenTolerance;
+    }
+    if(typeof ck.feather === 'number'){
+      state.greenFeather = clampInt(ck.feather, 0, 40, 8);
+      $('greenFeather').value = state.greenFeather;
+      $('greenFeatherVal').textContent = state.greenFeather;
+    }
+    state.greenErode = !!ck.erode;
+    state.greenSpill = ck.spill !== false;
+    $('greenKeyEnabled').checked = state.greenKeyEnabled;
+    $('greenErode').checked = state.greenErode;
+    $('greenSpill').checked = state.greenSpill;
+  }
+  state.title = (typeof data.title === 'string' && data.title.trim()) ? data.title.trim().slice(0, 60) : '未命名作品';
+  $('titleInput').value = state.title;
+
+  $('emptyMsg').style.display = 'none';
+  $('previewSection').classList.remove('hidden');
+  $('editPixelBtn').classList.remove('active');
+  $('editPixelBtn').textContent = '✏️ 編輯像素';
+  $('undoEditBtn').classList.add('hidden');
+  $('resetPixelsBtn').classList.add('hidden');
+  $('sideSwitch').classList.add('hidden');
+  $('editHint').classList.add('hidden');
+  $('voxelEditBtn').classList.remove('active');
+  $('voxelEditBtn').textContent = '🔧 內部建造';
+  $('voxelBar').classList.add('hidden');
+  $('voxelHintBar').classList.add('hidden');
+  $('build3dCanvas').classList.remove('editing');
+  $('widthInput').value = W;
+  $('heightInput').value = H;
+  updateSizeTip();
+
+  rebuildBox();
+
+  if(Array.isArray(data.voxels) && data.voxels.length > 0){
+    const m = new Map();
+    for(const v of data.voxels){
+      if(!v || typeof v.k !== 'string') continue;
+      m.set(v.k, { hex: v.hex || '#888888', code: v.code || '' });
+    }
+    if(m.size > 0){
+      state.voxels = m;
+      const paramsKey = [
+        state.box.depth, state.box.thickness, state.box.sideColor, state.box.solidCode, state.box.orientation,
+        state.relief.enabled, state.midLayer.mode, state.midLayer.z,
+        JSON.stringify(state.relief.thickness), state.relief.defaultThickness,
+        state.pixelsVersion,
+      ].join('|');
+      state.voxels._paramsKey = paramsKey;
+      state.boxes.blocks = voxelsToBlocks(state.voxels);
+      updateBoxStats(); renderPreview(); updateStats(); updateBlockList(); updatePreviewMeta(); syncExportBtn();
+    }
+  }
+
+  updateReliefUI(); updateEditButtons(); syncExportBtn(); updatePreviewMeta(); updateExportButtons();
+  renderResult(W, H, pixels);
+  toast(`已匯入：${state.title}（${W}×${H}）`, 'success');
+}
+function updateExportButtons(){
+  const can = !!state.result;
+  if($('exportBlueprint')) $('exportBlueprint').disabled = !can;
+  if($('exportJson')) $('exportJson').disabled = !can;
+}
+
+// ============ 側壁/填塞方塊下拉初始化 ============
+function populateBlockSelect(sel, defaultCode) {
+  if(!sel) return;
+  const groups = {
+    '🧱 混凝土': [], '🧶 羊毛': [], '🟫 陶瓦': [], '✨ 釉陶': [],
+    '🫧 玻璃': [], '📦 潛影盒': [],
+    '🪨 石/土/沙': [], '⛏️ 金屬礦物': [], '💡 燈光/發光': [], '❓ 其他': []
+  };
+  for (const b of ALL_BLOCKS) {
+    if (groups[b.cat]) groups[b.cat].push(b);
+    else groups['❓ 其他'].push(b);
+  }
+  sel.innerHTML = '';
+  // 針對目標選單加入「清除」
+  if (sel.id === 'replaceDst') {
+    const o = document.createElement('option');
+    o.value = 'AIR';
+    o.textContent = '❌ 清除（設為空氣）';
+    o.style.color = '#e74c3c';
+    sel.appendChild(o);
+  }
+  for (const [label, list] of Object.entries(groups)) {
+    if (!list.length) continue;
+    const og = document.createElement('optgroup');
+    og.label = label;
+    for (const b of list) {
+      const o = document.createElement('option');
+      o.value = b.code;
+      o.textContent = `${b.code} · ${b.name}`;
+      og.appendChild(o);
+    }
+    sel.appendChild(og);
+  }
+  if(defaultCode) sel.value = defaultCode;
+}
+
+function populateAllSelects() {
+  populateBlockSelect($('boxSolidCode'), state.box.solidCode || 'GRAY_CONCRETE');
+  populateBlockSelect($('voxelBlockCode'), state.voxelEdit.code || 'RED_CONCRETE');
+  populateBlockSelect($('replaceSrc'), 'GRAY_CONCRETE');
+  populateBlockSelect($('replaceDst'), 'AIR');
+}
+
+// ============ 載入圖片 ============
+function loadImg(src){
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error('圖片解碼失敗'));
+    im.src = src;
+  });
+}
+async function compressImage(img, maxSide){
+  const w0 = img.naturalWidth || img.width || 0;
+  const h0 = img.naturalHeight || img.height || 0;
+  if (!w0 || !h0) throw new Error('圖片尺寸無效');
+  if (w0 <= maxSide && h0 <= maxSide) return img;
+  const s = Math.min(maxSide / w0, maxSide / h0);
+  const w = Math.max(1, Math.round(w0 * s));
+  const h = Math.max(1, Math.round(h0 * s));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0, w, h);
+  const dataUrl = c.toDataURL('image/png');
+  if (!dataUrl || dataUrl === 'data:,') throw new Error('壓縮結果無效');
+  return await loadImg(dataUrl);
+}
+function loadFile(file){
+  if (file.size > CONFIG.MAX_FILE_SIZE) { toast('檔案太大（>15MB）', 'error'); return; }
+  if (!file.type.startsWith('image/')) { toast('請上傳圖片檔案', 'error'); return; }
+  const r = new FileReader();
+  r.onerror = () => toast('讀取檔案失敗', 'error');
+  r.onload = async ev => {
+    let img;
+    try { img = await loadImg(ev.target.result); }
+    catch (e) { console.error(e); toast('載入失敗：' + e.message, 'error'); return; }
+    let compressed = img;
+    try { compressed = await compressImage(img, CONFIG.MAX_IMG_SIDE); }
+    catch (e) { console.warn('壓縮失敗，改用原圖', e); }
+    try {
+      state.originalImg = compressed;
+      state.cropRect = null; state.flipH = false; state.flipV = false;
+      state._origPixels = null; state._origPixelsBack = null;
+      state.edit.undoStack = [];
+      state.edit.active = false; state.edit.hover = null; state.edit.dirty = false;
+      state.voxelEdit.active = false;
+      state.voxels = null;
+
+      state.brightness = 0; state.contrast = 0; state.saturation = 0;
+      state.greenKeyEnabled = false; state.greenTolerance = 30;
+      state.greenErode = false; state.greenFeather = 8; state.greenSpill = true;
+      state.chromaHex = '#00FF00';
+      $('brightnessRange').value = 0; $('brightnessVal').textContent = '0';
+      $('contrastRange').value = 0; $('contrastVal').textContent = '0';
+      $('saturationRange').value = 0; $('saturationVal').textContent = '0';
+      $('greenKeyEnabled').checked = false;
+      $('greenTolerance').value = 30; $('greenToleranceVal').textContent = '30';
+      $('greenErode').checked = false;
+      $('greenFeather').value = 8; $('greenFeatherVal').textContent = '8';
+      $('greenSpill').checked = true;
+      $('chromaColorPicker').value = '#00FF00';
+      $('chromaHex').value = '#00FF00';
+      $('editPixelBtn').classList.remove('active');
+      $('editPixelBtn').textContent = '✏️ 編輯像素';
+      $('undoEditBtn').classList.add('hidden');
+      $('resetPixelsBtn').classList.add('hidden');
+      $('sideSwitch').classList.add('hidden');
+      $('editHint').classList.add('hidden');
+      $('voxelEditBtn').classList.remove('active');
+      $('voxelEditBtn').textContent = '🔧 內部建造';
+      $('voxelBar').classList.add('hidden');
+      $('voxelHintBar').classList.add('hidden');
+      $('build3dCanvas').classList.remove('editing');
+
+      const ra = detectRatio(compressed);
+      $('widthInput').value = ra.w;
+      $('heightInput').value = ra.h;
+      $('ratioTip').textContent = ra.exact ? `偵測：${ra.name}` : `自訂：${ra.name}`;
+      $('imgInfo').textContent = `原始：${compressed.width} × ${compressed.height}`;
+      $('trimBtn').classList.remove('hidden');
+      $('resetEditsBtn').classList.remove('hidden');
+      $('clearBtn').classList.remove('hidden');
+      updateSizeTip();
+      rebuildAndConvert();
+      toast('已載入 ' + compressed.width + '×' + compressed.height, 'success');
+    } catch (e) {
+      console.error(e); toast('載入失敗：' + e.message, 'error');
+    }
+  };
+  r.readAsDataURL(file);
+}
+function rebuildAndConvert(){
+  if(!state.originalImg)return;
+  state.img=processImage();
+  drawOriginal(state.img);
+  if(eyedropperActive){
+    const before = getImageBeforeChromaKey();
+    if(before) drawToCanvas($('origCanvas'), before);
+  }
+  updateSizeTip();
+  convert();
+}
+
+// ============ 事件綁定 ============
+const dropzone=$('dropzone'),fileInput=$('fileInput');
+dropzone.addEventListener('click',()=>fileInput.click());
+dropzone.addEventListener('dragover',e=>{e.preventDefault();dropzone.classList.add('drag');});
+dropzone.addEventListener('dragleave',()=>dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop',e=>{e.preventDefault();dropzone.classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))loadFile(f);});
+fileInput.addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value='';});
+document.addEventListener('paste', e => {
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  for (const item of items) {
+    if (item.type.startsWith('image/')) {
+      const f = item.getAsFile();
+      if (f) { loadFile(f); e.preventDefault(); return; }
+    }
+  }
+});
+
+// 匹配類別勾選事件
+document.querySelectorAll('.mat-type').forEach(cb => {
+  cb.addEventListener('change', () => {
+    state.allowedCats.clear();
+    let any = false;
+    document.querySelectorAll('.mat-type:checked').forEach(c => {
+      state.allowedCats.add(c.value);
+      any = true;
+    });
+    if (!any) {
+      toast('⚠️ 至少需保留一個類別，已自動勾選混凝土', 'error');
+      const first = document.querySelector('.mat-type');
+      first.checked = true;
+      state.allowedCats.add(first.value);
+    }
+    if (state.originalImg) scheduleRebuild();
+  });
+});
+
+$('flipHBtn').addEventListener('click',()=>{if(!state.originalImg)return;state.flipH=!state.flipH;rebuildAndConvert();});
+$('flipVBtn').addEventListener('click',()=>{if(!state.originalImg)return;state.flipV=!state.flipV;rebuildAndConvert();});
+$('trimBtn').addEventListener('click',()=>{if(!state.originalImg)return;const r=autoTrimWhite(state.originalImg);if(!r){toast('無明顯白邊','error');return;}state.cropRect=r;rebuildAndConvert();toast(`裁掉白邊（${r.w}×${r.h}）`,'success');});
+$('resetEditsBtn').addEventListener('click',()=>{
+  state.cropRect=null;state.flipH=false;state.flipV=false;
+  state.brightness=0;state.contrast=0;state.saturation=0;
+  state.greenKeyEnabled=false;state.greenTolerance=30;state.greenErode=false;state.greenFeather=8;state.greenSpill=true;
+  $('brightnessRange').value=0;$('brightnessVal').textContent='0';
+  $('contrastRange').value=0;$('contrastVal').textContent='0';
+  $('saturationRange').value=0;$('saturationVal').textContent='0';
+  $('greenKeyEnabled').checked=false;
+  $('greenTolerance').value=30;$('greenToleranceVal').textContent='30';
+  $('greenErode').checked=false;
+  $('greenFeather').value=8;$('greenFeatherVal').textContent='8';
+  $('greenSpill').checked=true;
+  rebuildAndConvert();
+  toast('已還原','success');
+});
+$('clearBtn').addEventListener('click',()=>{
+  state.originalImg=null;state.img=null;state.result=null;state.boxes=null;state.voxels=null;
+  state.cropRect=null;state.flipH=false;state.flipV=false;
+  state._origPixels=null;state._origPixelsBack=null;
+  state.edit.active=false;state.edit.undoStack=[];state.edit.hover=null;state.edit.dirty=false;
+  state.voxelEdit.active=false;
+  $('editPixelBtn').classList.remove('active');$('editPixelBtn').textContent='✏️ 編輯像素';
+  $('undoEditBtn').classList.add('hidden');$('resetPixelsBtn').classList.add('hidden');
+  $('sideSwitch').classList.add('hidden');$('editHint').classList.add('hidden');
+  $('voxelEditBtn').classList.remove('active');$('voxelEditBtn').textContent='🔧 內部建造';
+  $('voxelBar').classList.add('hidden');$('voxelHintBar').classList.add('hidden');$('build3dCanvas').classList.remove('editing');
+  $('emptyMsg').style.display='block';$('previewSection').classList.add('hidden');
+  $('blockList').innerHTML='<div class="empty-list">尚未生成</div>';
+  $('imgInfo').textContent='';$('ratioTip').textContent='上傳圖片後自動偵測';
+  $('trimBtn').classList.add('hidden');$('resetEditsBtn').classList.add('hidden');$('clearBtn').classList.add('hidden');
+  $('statTotal').textContent='—';$('statColors').textContent='—';
+  $('statsDetail').innerHTML='';$('statsDetail').classList.remove('active');
+  $('statsToggle').textContent='📋 展開詳細色表';$('boxStats').textContent='尚未轉換';
+  eyedropperActive=false;
+  $('eyedropperBtn').classList.remove('active');
+  $('eyedropperBtn').textContent='🖱️ 點擊取色';
+  $('eyedropperWrap').classList.add('hidden');
+  updateReliefUI();updateSizeTip();syncExportBtn();
+  toast('已清除');
+});
+
+$('brightnessRange').addEventListener('input',e=>{state.brightness=parseInt(e.target.value,10);$('brightnessVal').textContent=e.target.value;scheduleRebuild();});
+$('contrastRange').addEventListener('input',e=>{state.contrast=parseInt(e.target.value,10);$('contrastVal').textContent=e.target.value;scheduleRebuild();});
+$('saturationRange').addEventListener('input',e=>{state.saturation=parseInt(e.target.value,10);$('saturationVal').textContent=e.target.value;scheduleRebuild();});
+$('resetAdjustBtn').addEventListener('click',()=>{
+  state.brightness=0;state.contrast=0;state.saturation=0;
+  $('brightnessRange').value=0;$('brightnessVal').textContent='0';
+  $('contrastRange').value=0;$('contrastVal').textContent='0';
+  $('saturationRange').value=0;$('saturationVal').textContent='0';
+  rebuildAndConvert();
+});
+$('greenKeyEnabled').addEventListener('change',e=>{state.greenKeyEnabled=e.target.checked;rebuildAndConvert();});
+$('greenTolerance').addEventListener('input',e=>{state.greenTolerance=parseInt(e.target.value,10);$('greenToleranceVal').textContent=e.target.value;if(state.greenKeyEnabled)scheduleRebuild();});
+$('greenFeather').addEventListener('input',e=>{state.greenFeather=parseInt(e.target.value,10);$('greenFeatherVal').textContent=e.target.value;if(state.greenKeyEnabled)scheduleRebuild();});
+$('greenErode').addEventListener('change',e=>{state.greenErode=e.target.checked;if(state.greenKeyEnabled)scheduleRebuild();});
+$('greenSpill').addEventListener('change',e=>{state.greenSpill=e.target.checked;if(state.greenKeyEnabled)scheduleRebuild();});
+$('chromaColorPicker').addEventListener('input',e=>{state.chromaHex=e.target.value.toUpperCase();$('chromaHex').value=state.chromaHex;if(state.greenKeyEnabled)scheduleRebuild();});
+$('chromaHex').addEventListener('input',e=>{
+  let v=e.target.value.trim().toUpperCase();
+  if(!v.startsWith('#'))v='#'+v;
+  if(/^#[0-9A-F]{6}$/.test(v)){state.chromaHex=v;$('chromaColorPicker').value=v;if(state.greenKeyEnabled)scheduleRebuild();}
+});
+$('sampleCornerBtn').addEventListener('click',()=>{
+  if(!state.originalImg){toast('請先上傳圖片','error');return;}
+  const tmp=document.createElement('canvas');tmp.width=state.originalImg.width;tmp.height=state.originalImg.height;
+  tmp.getContext('2d').drawImage(state.originalImg,0,0);
+  const d=tmp.getContext('2d').getImageData(0,0,1,1).data;
+  state.chromaHex=rgbToHex(d[0],d[1],d[2]);
+  $('chromaColorPicker').value=state.chromaHex;$('chromaHex').value=state.chromaHex;
+  if(state.greenKeyEnabled)rebuildAndConvert();
+  toast('已取左上角 '+state.chromaHex,'success');
+});
+$('autoToleranceBtn').addEventListener('click',()=>{
+  if(!state.originalImg){toast('請先上傳圖片','error');return;}
+  const tmp=document.createElement('canvas');tmp.width=state.originalImg.width;tmp.height=state.originalImg.height;
+  tmp.getContext('2d').drawImage(state.originalImg,0,0);
+  const imgData=tmp.getContext('2d').getImageData(0,0,tmp.width,tmp.height);
+  const d=imgData.data,w=tmp.width,h=tmp.height;
+  const krgb=hexToRgb(state.chromaHex);
+  const kh=rgbToHsv(krgb.r,krgb.g,krgb.b)[0];
+  const distances=[];
+  const collect=i=>{if(d[i+3]<128)return;const hh=rgbToHsv(d[i],d[i+1],d[i+2])[0];let dh=Math.abs(hh-kh);if(dh>180)dh=360-dh;distances.push(dh);};
+  for(let x=0;x<w;x++){collect(x*4);collect(((h-1)*w+x)*4);}
+  for(let y=1;y<h-1;y++){collect(y*w*4);collect((y*w+w-1)*4);}
+  if(!distances.length){toast('無法分析','error');return;}
+  distances.sort((a,b)=>a-b);
+  const p95=distances[Math.floor(distances.length*0.95)]||30;
+  const t=Math.min(180,Math.max(5,Math.round(p95*1.3)));
+  state.greenTolerance=t;$('greenTolerance').value=t;$('greenToleranceVal').textContent=t;
+  if(state.greenKeyEnabled)rebuildAndConvert();
+  toast('自動容差：'+t,'success');
+});
+
+$('eyedropperBtn').addEventListener('click', () => {
+  if (!state.originalImg) { toast('請先上傳圖片', 'error'); return; }
+  eyedropperActive = !eyedropperActive;
+  $('eyedropperBtn').classList.toggle('active', eyedropperActive);
+  $('eyedropperBtn').textContent = eyedropperActive ? '🖱️ 結束取色' : '🖱️ 點擊取色';
+  $('eyedropperWrap').classList.toggle('hidden', !eyedropperActive);
+  if (eyedropperActive) {
+    const before = getImageBeforeChromaKey();
+    drawToCanvas($('origCanvas'), before);
+    toast('點擊下方原圖任意位置取色');
+  }
+});
+
+$('origCanvas').addEventListener('click', (e) => {
+  if (!eyedropperActive || !state.originalImg) return;
+  const c = $('origCanvas');
+  const rect = c.getBoundingClientRect();
+  const sx = c.width / rect.width;
+  const sy = c.height / rect.height;
+  const cx = Math.floor((e.clientX - rect.left) * sx);
+  const cy = Math.floor((e.clientY - rect.top) * sy);
+
+  const src = getImageBeforeChromaKey();
+  if (!src) return;
+  const ix = Math.floor(cx / c.width * src.width);
+  const iy = Math.floor(cy / c.height * src.height);
+
+  const tmp = document.createElement('canvas');
+  tmp.width = src.width; tmp.height = src.height;
+  tmp.getContext('2d').drawImage(src, 0, 0);
+  const d = tmp.getContext('2d').getImageData(ix, iy, 1, 1).data;
+
+  if (d[3] < 128) { toast('⚠️ 此處是透明像素，請點不透明的背景', 'error'); return; }
+
+  const hex = rgbToHex(d[0], d[1], d[2]);
+  state.chromaHex = hex;
+  $('chromaColorPicker').value = hex;
+  $('chromaHex').value = hex;
+  if (!state.greenKeyEnabled) {
+    state.greenKeyEnabled = true;
+    $('greenKeyEnabled').checked = true;
+  }
+  rebuildAndConvert();
+  toast(`✅ 已取色 ${hex}，並套用去背`, 'success');
+});
+
+let rebuildTimer=null;
+function scheduleRebuild(){clearTimeout(rebuildTimer);rebuildTimer=setTimeout(()=>{if(state.originalImg)rebuildAndConvert();},200);}
+$('widthInput').addEventListener('change',()=>{updateSizeTip();scheduleRebuild();});
+$('heightInput').addEventListener('change',()=>{updateSizeTip();scheduleRebuild();});
+document.querySelectorAll('.presets button').forEach(btn=>{
+  btn.addEventListener('click',()=>{$('widthInput').value=btn.dataset.w;$('heightInput').value=btn.dataset.h;updateSizeTip();scheduleRebuild();});
+});
+$('blurRange').addEventListener('input',e=>{$('blurVal').textContent=e.target.value;scheduleRebuild();});
+$('ditherSelect').addEventListener('change',()=>{scheduleRebuild();});
+$('removeWhite').addEventListener('change',()=>{scheduleRebuild();});
+
+$('boxDepth').addEventListener('input',e=>{
+  state.box.depth=parseInt(e.target.value,10);
+  $('boxDepthV').textContent=state.box.depth;
+  $('midLayerZ').max = Math.max(1, state.box.depth - 1);
+  if(state.midLayer.z > state.box.depth - 1){
+    state.midLayer.z = Math.max(1, Math.floor(state.box.depth / 2));
+    $('midLayerZ').value = state.midLayer.z;
+    $('midLayerZV').textContent = state.midLayer.z;
+  }
+  if(state.result)rebuildBox();
+});
+$('boxThickness').addEventListener('input',e=>{state.box.thickness=parseInt(e.target.value,10);$('boxThicknessV').textContent=state.box.thickness;if(state.result)rebuildBox();});
+$('boxSideColor').addEventListener('change',e=>{state.box.sideColor=e.target.value;if(state.result)rebuildBox();});
+$('boxSolidCode').addEventListener('change',e=>{
+  const info = findColorByCode(e.target.value);
+  if(!info) return;
+  state.box.solidCode = info.code;
+  if(state.result && state.box.sideColor === 'solid') rebuildBox();
+});
+$('boxOrientation').addEventListener('change', e => {
+  state.box.orientation = e.target.value;
+  if (state.box.orientation === 'EW') {
+    state.view3d.yaw = -Math.PI / 4;
+  } else {
+    state.view3d.yaw = Math.PI / 4;
+  }
+  if (state.result) rebuildBox();
+});
+$('midLayerMode').addEventListener('change',e=>{state.midLayer.mode=e.target.value;if(state.result)rebuildBox();});
+$('midLayerZ').addEventListener('input',e=>{state.midLayer.z=parseInt(e.target.value,10);$('midLayerZV').textContent=state.midLayer.z;if(state.result)rebuildBox();});
+
+// 批次替換邏輯
+$('btnReplaceAll').addEventListener('click', () => {
+  if(!state.voxels) return;
+  const src = $('replaceSrc').value;
+  const dst = $('replaceDst').value;
+  let count = 0;
+  if (dst === 'AIR') {
+    for (let [key, v] of state.voxels) {
+      if (v.code === src) {
+        state.voxels.delete(key);
+        count++;
+      }
+    }
+  } else {
+    const info = findColorByCode(dst);
+    if(!info) return;
+    for (let [key, v] of state.voxels) {
+      if (v.code === src) {
+        state.voxels.set(key, { hex: info.hex, code: info.code });
+        count++;
+      }
+    }
+  }
+  if (count > 0) {
+    state.boxes.blocks = voxelsToBlocks(state.voxels);
+    rebuildBox();
+    toast(`已將整體 ${count} 個 ${src} ${dst === 'AIR' ? '清除' : '替換為 ' + dst}`, 'success');
+  } else {
+    toast('找不到相符的方塊', 'error');
+  }
+});
+
+$('btnReplaceSlice').addEventListener('click', () => {
+  if(!state.voxels || !state.voxelEdit.active) {
+    toast('請先進入內部建造模式', 'error'); return;
+  }
+  const L = getVoxelSliceLayout();
+  if(!L) return;
+  const src = $('replaceSrc').value;
+  const dst = $('replaceDst').value;
+  let count = 0;
+  if (dst === 'AIR') {
+    for (let [key, v] of state.voxels) {
+      const [x,y,z] = key.split(',').map(Number);
+      let match = false;
+      if(L.axis === 'z' && z === L.slice) match = true;
+      if(L.axis === 'y' && y === L.slice) match = true;
+      if(L.axis === 'x' && x === L.slice) match = true;
+      if (match && v.code === src) {
+        state.voxels.delete(key);
+        count++;
+      }
+    }
+  } else {
+    const info = findColorByCode(dst);
+    if(!info) return;
+    for (let [key, v] of state.voxels) {
+      const [x,y,z] = key.split(',').map(Number);
+      let match = false;
+      if(L.axis === 'z' && z === L.slice) match = true;
+      if(L.axis === 'y' && y === L.slice) match = true;
+      if(L.axis === 'x' && x === L.slice) match = true;
+      if (match && v.code === src) {
+        state.voxels.set(key, { hex: info.hex, code: info.code });
+        count++;
+      }
+    }
+  }
+  if (count > 0) {
+    state.boxes.blocks = voxelsToBlocks(state.voxels);
+    rebuildBox();
+    toast(`已將當前切片 ${count} 個 ${src} ${dst === 'AIR' ? '清除' : '替換為 ' + dst}`, 'success');
+  } else {
+    toast('當前切片找不到相符的方塊', 'error');
+  }
+});
+
+$('reliefEnabled').addEventListener('change',e=>{
+  state.relief.enabled=e.target.checked;
+  $('reliefPanel').classList.toggle('hidden',!e.target.checked);
+  updateReliefUI();
+  if(state.result)rebuildBox();
+});
+$('reliefDefault').addEventListener('change',e=>{
+  let v=parseInt(e.target.value,10);
+  if(isNaN(v)||v<1)v=1; if(v>8)v=8;
+  e.target.value=v;
+  state.relief.defaultThickness=v;
+  updateReliefUI();
+  if(state.result)rebuildBox();
+});
+$('reliefGlobalThick').addEventListener('input',e=>{$('reliefGlobalThickVal').textContent=e.target.value;});
+$('reliefApplyAll').addEventListener('click',()=>{
+  const v=parseInt($('reliefGlobalThick').value,10);
+  state.relief.thickness={};
+  state.relief.defaultThickness=v;
+  $('reliefDefault').value=v;
+  updateReliefUI();
+  if(state.result)rebuildBox();
+  toast(`已將所有顏色厚度設為 ${v}`,'success');
+});
+$('reliefApplyAuto').addEventListener('click',()=>applyReliefAuto($('reliefAuto').value));
+
+$('speedMode').addEventListener('change',e=>{
+  state.speedMode=e.target.value;
+  const c=SPEED_PRESETS[state.speedMode];
+  $('speedInfo').textContent=`每批 ${c.batch} 個，暫停 ${c.pause}ms`;
+});
+
+document.querySelectorAll('.view-toolbar button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(state.voxelEdit.active && btn.dataset.view!=='depth'){ toast('請先結束內部建造','error'); return; }
+    if(state.edit.active && btn.dataset.view!=='depth'){ toast('請先結束編輯模式','error'); return; }
+    const view=btn.dataset.view;
+    if(view==='depth'){state.view3d.depthMode=!state.view3d.depthMode;btn.classList.toggle('active',state.view3d.depthMode);renderPreview();return;}
+
+    const isEW = state.box.orientation === 'EW';
+    const isoYaw = isEW ? -Math.PI / 4 : Math.PI / 4;
+    const frontYaw = isEW ? -Math.PI / 2 : 0;
+    const sideYaw = isEW ? 0 : Math.PI / 2;
+
+    const P={
+      iso:{yaw:isoYaw,pitch:Math.PI/6},
+      front:{yaw:frontYaw,pitch:0},
+      side:{yaw:sideYaw,pitch:0},
+      top:{yaw:0,pitch:Math.PI*0.47},
+      reset:{yaw:isoYaw,pitch:Math.PI/6,zoom:1}
+    };
+
+    const p=P[view];if(!p)return;
+    state.view3d.yaw=p.yaw;state.view3d.pitch=p.pitch;
+    if(p.zoom!==undefined)state.view3d.zoom=p.zoom;
+    document.querySelectorAll('.view-toolbar button').forEach(b=>{if(b.dataset.view!=='depth')b.classList.toggle('active',b.dataset.view===view);});
+    renderPreview();
+  });
+});
+
+(function bindDrag(){
+  const canvas=$('build3dCanvas');
+  let dragging=false,lx=0,ly=0;
+  canvas.addEventListener('pointerdown',e=>{
+    if(state.voxelEdit.active){
+      state.voxelEdit.drawing=true;
+      state.voxelEdit.lastKey=null;
+      try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+      voxelEditAt(e); return;
+    }
+    if(state.edit.active){ handleEditStart(e); return; }
+    dragging=true;lx=e.clientX;ly=e.clientY;
+    try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(state.voxelEdit.active){
+      const {mx,my}=getCanvasMouse(e);
+      const L=getVoxelSliceLayout();
+      if(L){const c=Math.floor((mx-L.ox)/L.cell), r=Math.floor((my-L.oy)/L.cell);
+        state.voxelEdit.hover=(c>=0&&c<L.cols&&r>=0&&r<L.rows)?{c,r}:null;}
+      else state.voxelEdit.hover=null;
+      if(state.voxelEdit.drawing) voxelEditAt(e);
+      else doRenderPreview();
+      return;
+    }
+    if(state.edit.active){ handleEditMove(e); return; }
+    if(!dragging)return;
+    const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+    state.view3d.yaw+=dx*state.view3d.dragSpeed;
+    state.view3d.pitch-=dy*state.view3d.dragSpeed;
+    const lim=Math.PI*0.47;
+    state.view3d.pitch=Math.max(-lim,Math.min(lim,state.view3d.pitch));
+    renderPreview();
+  });
+  canvas.addEventListener('pointerup',e=>{
+    if(state.voxelEdit.active){
+      state.voxelEdit.drawing=false;state.voxelEdit.lastKey=null;
+      $('voxelUndo').disabled = state.voxelEdit.undoStack.length===0;
+      try{canvas.releasePointerCapture(e.pointerId);}catch(_){}
+      return;
+    }
+    if(state.edit.active){ handleEditEnd(e); return; }
+    dragging=false;
+    try{canvas.releasePointerCapture(e.pointerId);}catch(_){}
+  });
+  canvas.addEventListener('pointercancel',e=>{
+    if(state.voxelEdit.active){state.voxelEdit.drawing=false;state.voxelEdit.lastKey=null;return;}
+    if(state.edit.active){ handleEditEnd(e); return; }
+    dragging=false;
+  });
+  canvas.addEventListener('pointerleave',()=>{
+    if(state.edit.active && state.edit.hover){state.edit.hover=null;doRenderPreview();}
+    if(state.voxelEdit.active && state.voxelEdit.hover){state.voxelEdit.hover=null;doRenderPreview();}
+  });
+  canvas.addEventListener('wheel',e=>{
+    if(state.edit.active || state.voxelEdit.active)return;
+    e.preventDefault();
+    state.view3d.zoom*=e.deltaY>0?0.9:1.1;
+    state.view3d.zoom=Math.max(0.2,Math.min(6,state.view3d.zoom));
+    renderPreview();
+  },{passive:false});
+})();
+
+$('statsToggle').addEventListener('click',()=>{
+  const d=$('statsDetail'),b=$('statsToggle');
+  const o=d.classList.toggle('active');
+  b.textContent=o?'📋 收起詳細色表':'📋 展開詳細色表';
+});
+$('sortSelect').addEventListener('change',updateBlockList);
+
+$('btnScopeAll').addEventListener('click', () => {
+  state.statScope = 'all';
+  $('btnScopeAll').classList.add('active');
+  $('btnScopeSlice').classList.remove('active');
+  updateStats();
+  updateBlockList();
+});
+$('btnScopeSlice').addEventListener('click', () => {
+  state.statScope = 'slice';
+  $('btnScopeSlice').classList.add('active');
+  $('btnScopeAll').classList.remove('active');
+  updateStats();
+  updateBlockList();
+});
+
+$('showPyBtn').addEventListener('click',()=>{
+  const d=buildPyData();if(!d){toast('請先上傳圖片','error');return;}
+  $('pyOutput').value=d.py;
+  $('pyMeta').textContent=`${d.totalRects} 個矩形 · ${d.filename}`;
+  $('pyModal').classList.remove('hidden');
+});
+$('exportPy').addEventListener('click',()=>{
+  const d=buildPyData();
+  if(!d){toast('請先上傳圖片','error');return;}
+  const blob=new Blob([d.py],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.download=d.filename;a.href=URL.createObjectURL(blob);a.click();
+  toast(`已下載（${d.totalRects} 矩形）`,'success');
+});
+$('pyClose').addEventListener('click',()=>$('pyModal').classList.add('hidden'));
+$('pySelectAll').addEventListener('click',()=>{$('pyOutput').focus();$('pyOutput').select();});
+$('pyCopy').addEventListener('click',async()=>{
+  const ta=$('pyOutput'),txt=ta.value;if(!txt)return;
+  try{await navigator.clipboard.writeText(txt);toast(`已複製 ${txt.split('\n').length} 行`,'success');}
+  catch(e){ta.focus();ta.select();document.execCommand('copy');toast('已複製','success');}
+});
+$('pyDownload').addEventListener('click',()=>$('exportPy').click());
+
+$('export3dPng').addEventListener('click',()=>{
+  if(!state.boxes){toast('請先上傳圖片','error');return;}
+  const a=document.createElement('a');
+  a.download=`mc-box-${safeFilename(state.title)}-D${state.box.depth}.png`;
+  a.href=$('build3dCanvas').toDataURL('image/png');
+  a.click();
+});
+
+$('resetAllBtn').addEventListener('click',()=>{if(!confirm('確定重置全部？'))return;location.reload();});
+$('editPixelBtn').addEventListener('click', toggleEditMode);
+$('undoEditBtn').addEventListener('click', undoEdit);
+$('resetPixelsBtn').addEventListener('click', resetAllPixelEdits);
+
+document.querySelectorAll('#sideSwitch button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(!state.edit.active) return;
+    state.editSide = btn.dataset.side;
+    document.querySelectorAll('#sideSwitch button').forEach(b => b.classList.toggle('active', b.dataset.side === state.editSide));
+    state.edit.hover = null;
+    doRenderPreview();
+  });
+});
+
+$('voxelEditBtn').addEventListener('click', toggleVoxelEditMode);
+$('voxelUndo').addEventListener('click', voxelEditUndo);
+$('voxelReset').addEventListener('click', ()=>{
+  if(!confirm('重設內部建造（回到自動生成的結構）？')) return;
+  if(state.voxels) state.voxels._paramsKey = null;
+  state.voxels = null;
+  state.voxelEdit.undoStack = [];
+  state.voxelEdit.dirty = false;
+  $('voxelUndo').disabled = true;
+  rebuildBox();
+  toast('已重設內部建造', 'success');
+});
+$('voxelAxis').addEventListener('change', updateVoxelSliceRange);
+$('voxelSlice').addEventListener('input', e=>{
+  state.voxelEdit.slice = parseInt(e.target.value, 10);
+  $('voxelSliceV').textContent = `${state.voxelEdit.slice}/${e.target.max}`;
+  
+  const L = getVoxelSliceLayout();
+  if (L) {
+    $('voxelHintBar').classList.remove('hidden');
+    let axisName = state.voxelEdit.axis === 'z' ? 'Z (前後)' : state.voxelEdit.axis === 'y' ? 'Y (上下)' : 'X (左右)';
+    $('voxelAxisLabel').textContent = `${axisName} = ${L.slice}`;
+  }
+
+  doRenderPreview();
+  if(state.statScope === 'slice') {
+    updateStats();
+    updateBlockList();
+  }
+});
+$('voxelPrev').addEventListener('click', ()=>{const s=$('voxelSlice');s.value=Math.max(+s.min,state.voxelEdit.slice-1);s.dispatchEvent(new Event('input'));});
+$('voxelNext').addEventListener('click', ()=>{const s=$('voxelSlice');s.value=Math.min(+s.max,state.voxelEdit.slice+1);s.dispatchEvent(new Event('input'));});
+$('voxelModeErase').addEventListener('click', ()=>{
+  state.voxelEdit.mode='erase';
+  $('voxelModeErase').classList.add('active');
+  $('voxelModeErase').style.background='#d63a3a';$('voxelModeErase').style.borderColor='#d63a3a';$('voxelModeErase').style.color='#fff';
+  $('voxelModePaint').classList.remove('active');
+  $('voxelModePaint').style.background='';$('voxelModePaint').style.borderColor='';$('voxelModePaint').style.color='';
+});
+$('voxelModePaint').addEventListener('click', ()=>{
+  state.voxelEdit.mode='paint';
+  $('voxelModePaint').classList.add('active');
+  $('voxelModePaint').style.background='#d63a3a';$('voxelModePaint').style.borderColor='#d63a3a';$('voxelModePaint').style.color='#fff';
+  $('voxelModeErase').classList.remove('active');
+  $('voxelModeErase').style.background='';$('voxelModeErase').style.borderColor='';$('voxelModeErase').style.color='';
+});
+$('voxelBlockCode').addEventListener('change', e => {
+  state.voxelEdit.code = e.target.value;
+});
+
+$('titleInput').addEventListener('input', () => syncTitle());
+$('exportBlueprint').addEventListener('click', exportBlueprintPng);
+$('exportJson').addEventListener('click', exportJson);
+$('importJson').addEventListener('click', () => $('importJsonInput').click());
+$('importJsonInput').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if(f) await importJsonFile(f);
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(eyedropperActive){
+      eyedropperActive = false;
+      $('eyedropperBtn').classList.remove('active');
+      $('eyedropperBtn').textContent = '🖱️ 點擊取色';
+      $('eyedropperWrap').classList.add('hidden');
+      e.preventDefault(); return;
+    }
+    if(state.voxelEdit.active){ toggleVoxelEditMode(); e.preventDefault(); return; }
+    if(state.edit.active){ toggleEditMode(); e.preventDefault(); return; }
+    $('pyModal').classList.add('hidden');
+  }
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){
+    if(state.voxelEdit.active){ e.preventDefault(); voxelEditUndo(); return; }
+    if(state.edit.active){ e.preventDefault(); undoEdit(); return; }
+  }
+});
+
+// 初始化
+populateAllSelects();
+updateSizeTip();
+updatePreviewMeta();
+updateReliefUI();
+updateEditButtons();
+syncExportBtn();
+updateExportButtons();
+</script>
+<div id="snow"></div>
+<script>
+(function(){const sn=document.getElementById('snow'),ch=['❄','❅','❆','✦'];
+for(let i=0;i<28;i++){const f=document.createElement('span');f.className='flake';f.textContent=ch[i%4];
+f.style.left=Math.random()*100+'vw';f.style.fontSize=(10+Math.random()*14)+'px';
+f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';sn.appendChild(f);}})();
+</script>
+</body>
+</html>

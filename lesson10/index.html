@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎄 聖誕節建築｜僑仁麥塊學院 lesson10</title>
+<!--
+  使用方式：
+  把這個 HTML 放在 lesson10 資料夾，圖片放在同層的 Fig 資料夾即可（不需要網路）。
+  圖片檔名格式：pixel_transparent_寬x長_16x.png，例如 12x38 = 寬 12 格、長 38 格。
+  如果之後新增圖片，只要把檔名加到下面的 FILES 清單即可。
+-->
+<style>
+:root{
+  --night:#0d1f1a;
+  --pine:#14352a;
+  --pine-2:#1d4a39;
+  --snow:#f6f9f7;
+  --berry:#c8323c;
+  --berry-d:#9c232c;
+  --gold:#f3c34a;
+  --mist:#a9c2b6;
+  --ink:#10231c;
+  --cell:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  background:var(--night);
+  color:var(--snow);
+  line-height:1.65;
+  min-height:100vh;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* 飄雪（純裝飾，會尊重減少動態設定） */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-24px;color:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(300deg)}}
+@media (prefers-reduced-motion:reduce){.flake{animation:none;display:none}}
+
+main,header,footer{position:relative;z-index:2}
+
+/* ===== 首屏 ===== */
+.hero{
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(200,50,60,.28),transparent 55%),
+    linear-gradient(180deg,#123226 0%,var(--night) 100%);
+  border-bottom:6px solid var(--gold);
+  position:relative;
+}
+.hero::before{ /* 方塊彩燈串 */
+  content:"";display:block;height:12px;
+  background:repeating-linear-gradient(90deg,var(--berry) 0 24px,var(--gold) 24px 48px,#2e9b5a 48px 72px,#fff 72px 96px);
+}
+.hero-in{
+  max-width:1120px;margin:0 auto;padding:36px 20px 44px;
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+}
+.course{font-size:14px;color:var(--mist);margin-bottom:6px}
+h1{
+  font-size:clamp(40px,8vw,84px);line-height:1.05;font-weight:900;letter-spacing:.04em;
+  color:var(--snow);
+  text-shadow:4px 4px 0 var(--berry-d),8px 8px 0 rgba(0,0,0,.35);
+  margin-bottom:16px;
+}
+.lead{font-size:18px;max-width:30em;color:#e6f0ea}
+.lead b{color:var(--gold)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font:inherit;font-weight:700;font-size:15px;
+  padding:10px 18px;border-radius:6px;border:2px solid transparent;
+  cursor:pointer;text-decoration:none;
+}
+.btn.red{background:var(--berry);border-color:#ff6b74;color:#fff;box-shadow:0 4px 0 var(--berry-d)}
+.btn.red:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--berry-d)}
+.btn.line{background:transparent;border-color:var(--mist);color:var(--snow)}
+.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+
+/* 主圖：12×38 */
+.feature{
+  background:#e9f2ee;border:4px solid var(--gold);border-radius:8px;
+  padding:14px;text-align:center;color:var(--ink);
+  box-shadow:10px 10px 0 rgba(0,0,0,.35);
+  max-width:260px;
+}
+.feature .stage{
+  background:
+    linear-gradient(#e9f2ee,#e9f2ee) padding-box,
+    repeating-conic-gradient(#d4e3dc 0% 25%,#e9f2ee 0% 50%) 0 0/16px 16px;
+  border-radius:4px;display:flex;justify-content:center;padding:8px;
+  background:repeating-conic-gradient(#d4e3dc 0% 25%,#e9f2ee 0% 50%) 0 0/16px 16px;
+}
+.feature img{image-rendering:pixelated;display:block;max-height:320px;width:auto;max-width:100%}
+.feature .cap{font-weight:900;font-size:17px;margin-top:10px}
+.feature .cap small{display:block;font-weight:500;font-size:13px;color:#4c6a5d}
+
+/* ===== 區塊 ===== */
+section{max-width:1120px;margin:0 auto;padding:44px 20px 8px}
+h2{font-size:28px;font-weight:900;margin-bottom:6px}
+.sub{color:var(--mist);margin-bottom:22px}
+
+/* 步驟 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;list-style:none;counter-reset:s}
+.steps li{
+  counter-increment:s;background:var(--pine);border:2px solid var(--pine-2);border-radius:8px;
+  padding:16px 16px 16px 16px;position:relative;
+}
+.steps li::before{
+  content:counter(s);position:absolute;top:-14px;left:14px;
+  width:30px;height:30px;border-radius:4px;background:var(--gold);color:var(--ink);
+  font-weight:900;display:grid;place-items:center;
+}
+.steps h3{font-size:17px;margin:6px 0 4px}
+.steps p{font-size:14px;color:#cfe0d7}
+
+/* 方塊配色 */
+.palette{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;background:var(--pine);border:2px solid var(--pine-2);border-radius:6px;padding:8px 14px 8px 8px;font-size:14px}
+.chip i{width:28px;height:28px;border-radius:3px;border:2px solid rgba(255,255,255,.3);display:block}
+.chip span{color:var(--mist);font-size:12px;display:block;line-height:1.2}
+
+/* ===== 圖庫 ===== */
+.toolbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(13,31,26,.94);backdrop-filter:blur(6px);
+  border-top:2px solid var(--pine-2);border-bottom:2px solid var(--pine-2);
+  padding:12px 0;margin-bottom:22px;
+}
+.toolbar-in{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:2px solid var(--pine-2);border-radius:6px;overflow:hidden}
+.seg button{
+  font:inherit;font-size:14px;font-weight:700;background:var(--pine);color:var(--snow);
+  border:0;padding:8px 14px;cursor:pointer;
+}
+.seg button+button{border-left:2px solid var(--pine-2)}
+.seg button[aria-pressed="true"]{background:var(--berry);color:#fff}
+.seg button:hover:not([aria-pressed="true"]){background:var(--pine-2)}
+.toolbar input[type=search],.toolbar select{
+  font:inherit;font-size:14px;background:var(--pine);color:var(--snow);
+  border:2px solid var(--pine-2);border-radius:6px;padding:8px 10px;
+}
+.toolbar input[type=search]{width:150px}
+.count{margin-left:auto;color:var(--mist);font-size:14px}
+.count b{color:var(--gold);font-size:18px}
+
+.gallery{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  padding-bottom:30px;
+}
+.card{
+  background:var(--pine);border:2px solid var(--pine-2);border-radius:8px;
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:border-color .15s,transform .15s;
+}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.thumb{
+  appearance:none;border:0;cursor:zoom-in;font:inherit;
+  height:210px;display:grid;place-items:center;padding:10px;
+  background:repeating-conic-gradient(#d4e3dc 0% 25%,#eaf3ee 0% 50%) 0 0/16px 16px;
+}
+.thumb img{image-rendering:pixelated;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.thumb.broken::after{content:"找不到圖片\A請確認 Fig 資料夾";white-space:pre;color:#7a2323;font-size:13px;text-align:center}
+.meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.size{font-size:18px;font-weight:900;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.size small{font-size:13px;font-weight:500;color:var(--mist)}
+.tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--gold);color:var(--ink)}
+.tag.m{background:#7fd0a0}
+.tag.l{background:#ff8a92}
+.actions{display:flex;gap:8px}
+.actions .btn{flex:1;justify-content:center;padding:7px 8px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mist);padding:50px 10px}
+
+/* ===== 放大視窗 ===== */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(5,14,10,.92);display:none;flex-direction:column}
+.modal.open{display:flex}
+.m-bar{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  padding:12px 16px;background:var(--pine);border-bottom:3px solid var(--gold);
+}
+.m-title{font-size:20px;font-weight:900}
+.m-bar label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.m-bar input[type=range]{accent-color:var(--berry);width:130px}
+.m-bar .sp{flex:1}
+.m-body{flex:1;overflow:auto;padding:24px;display:grid;place-items:center}
+.m-stage{position:relative;line-height:0;
+  background:repeating-conic-gradient(#d4e3dc 0% 25%,#eaf3ee 0% 50%) 0 0/16px 16px;
+  box-shadow:0 0 0 4px var(--gold)}
+.m-stage img{image-rendering:pixelated;display:block}
+.m-grid{position:absolute;inset:0;pointer-events:none;display:none;
+  background-image:
+    linear-gradient(to right,rgba(0,0,0,.35) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(0,0,0,.35) 1px,transparent 1px);
+}
+.m-grid.on{display:block}
+.m-hint{padding:8px 16px;background:var(--pine);color:var(--mist);font-size:13px;text-align:center}
+
+footer{max-width:1120px;margin:0 auto;padding:30px 20px 60px;color:var(--mist);font-size:13px;border-top:2px solid var(--pine-2)}
+footer code{background:var(--pine);padding:1px 6px;border-radius:3px;color:var(--gold)}
+
+@media (max-width:760px){
+  .hero-in{grid-template-columns:1fr}
+  .feature{justify-self:start}
+  .count{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="course">僑仁麥塊學院 ・ 115 學年度上學期 ・ lesson10</p>
+      <h1>🎄 聖誕節建築</h1>
+      <p class="lead">挑一張像素圖，照著格子在 Minecraft 裡蓋出來。圖片大小用<b>「寬 × 長」格數</b>表示，例如 <b>12 × 38</b> 就是寬 12 格、長 38 格，一格就是一個方塊。</p>
+      <div class="hero-cta">
+        <a class="btn red" href="#gallery">🎁 挑選圖片</a>
+        <a class="btn line" href="#how">怎麼蓋？</a>
+        <a class="btn line" href="使用魔法.html">✨ 使用魔法</a>
+      </div>
+    </div>
+    <figure class="feature">
+      <div class="stage"><img id="featImg" alt="12 乘 38 的聖誕建築像素圖" src="Fig/pixel_transparent_12x38_16x.png"></div>
+      <figcaption class="cap">寬 12 × 長 38 格<small>本課主圖，點下面按鈕就能下載</small></figcaption>
+      <p style="margin-top:10px"><a class="btn red" id="featDl" href="Fig/pixel_transparent_12x38_16x.png" download>⬇ 下載主圖</a></p>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section id="how">
+    <h2>五步蓋出聖誕建築</h2>
+    <p class="sub">從下面往上蓋，一層一層來，不容易蓋歪。</p>
+    <ol class="steps">
+      <li><h3>選圖</h3><p>在下面的圖庫挑一張，記下它的「寬 × 長」格數。</p></li>
+      <li><h3>下載</h3><p>按「下載」把圖存起來，可以印出來或放在旁邊對照。</p></li>
+      <li><h3>定位</h3><p>在地上用方塊圍出寬 × 長的範圍，先放四個角。</p></li>
+      <li><h3>上色</h3><p>一個顏色蓋一次：先蓋紅、白、綠大面積，再蓋細節。</p></li>
+      <li><h3>點亮</h3><p>最後放發光石、燈籠，讓聖誕建築在夜晚也閃閃發亮。<br><a href="使用魔法.html" style="color:var(--gold);font-weight:700">前往「使用魔法」✨</a></p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>聖誕方塊配色</h2>
+    <p class="sub">建議用這些顏色，換成別的也可以。</p>
+    <div class="palette">
+      <div class="chip"><i style="background:#c8323c"></i><div>紅色羊毛<span>屋頂、聖誕帽、禮物</span></div></div>
+      <div class="chip"><i style="background:#2e7d46"></i><div>綠色羊毛<span>聖誕樹、花圈</span></div></div>
+      <div class="chip"><i style="background:#f4f7f5"></i><div>白色混凝土<span>積雪、雪人</span></div></div>
+      <div class="chip"><i style="background:#6b4a2b"></i><div>雲杉木板<span>牆壁、樹幹</span></div></div>
+      <div class="chip"><i style="background:#f3c34a"></i><div>發光石<span>燈光、星星</span></div></div>
+      <div class="chip"><i style="background:#8a8f94"></i><div>石磚<span>煙囪、地基</span></div></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>圖片庫</h2>
+    <p class="sub">點圖片可以放大並顯示方塊格線；按「下載」存到電腦。</p>
+
+    <div class="toolbar">
+      <div class="toolbar-in">
+        <div class="seg" id="sizeSeg" role="group" aria-label="依大小篩選">
+          <button data-f="all" aria-pressed="true">全部</button>
+          <button data-f="s" aria-pressed="false">小（≤ 25 格）</button>
+          <button data-f="m" aria-pressed="false">中（26–50 格）</button>
+          <button data-f="l" aria-pressed="false">大（&gt; 50 格）</button>
+        </div>
+        <input type="search" id="q" placeholder="搜尋，例如 21x30" aria-label="搜尋尺寸">
+        <select id="sort" aria-label="排序">
+          <option value="area">依大小（小→大）</option>
+          <option value="areaDesc">依大小（大→小）</option>
+          <option value="w">依寬度</option>
+          <option value="h">依長度</option>
+        </select>
+        <div class="count">共 <b id="cnt">0</b> 張</div>
+      </div>
+    </div>
+
+    <div class="gallery" id="grid"></div>
+  </section>
+</main>
+
+<footer>
+  圖片放在同層的 <code>Fig</code> 資料夾；檔名中的 <code>16x</code> 表示每一格放大成 16 像素方便觀看。
+  若圖片沒有顯示，請確認這個 HTML 與 <code>Fig</code> 資料夾在同一個資料夾（lesson10）。
+</footer>
+
+<!-- 放大視窗 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-bar">
+    <div class="m-title" id="mTitle"></div>
+    <label><input type="checkbox" id="gridOn" checked> 顯示方塊格線</label>
+    <label>放大 <input type="range" id="zoom" min="1" max="12" value="4"> <span id="zoomV">4×</span></label>
+    <span class="sp"></span>
+    <a class="btn red" id="mDl" href="#" download>⬇ 下載</a>
+    <button class="btn line" id="mClose">關閉 ✕</button>
+  </div>
+  <div class="m-body" id="mBody">
+    <div class="m-stage" id="mStage">
+      <img id="mImg" alt="">
+      <div class="m-grid" id="mGrid"></div>
+    </div>
+  </div>
+  <div class="m-hint">按 Esc 或點空白處關閉 ・ 每個格子 = 1 個 Minecraft 方塊</div>
+</div>
+
+<script>
+// ===== 圖片清單（依資料夾 Fig 的實際檔名）=====
+const FILES = `pixel_transparent_128x128_16x.png
+pixel_transparent_12x38_16x.png
+pixel_transparent_15x20_16x (1).png
+pixel_transparent_15x20_16x (2).png
+pixel_transparent_15x20_16x (3).png
+pixel_transparent_15x20_16x (4).png
+pixel_transparent_15x20_16x (5).png
+pixel_transparent_15x20_16x.png
+pixel_transparent_16x16_16x.png
+pixel_transparent_16x25_16x.png
+pixel_transparent_19x26_16x.png
+pixel_transparent_19x27_16x.png
+pixel_transparent_20x20_16x.png
+pixel_transparent_21x19_16x.png
+pixel_transparent_21x21_16x (2).png
+pixel_transparent_21x21_16x.png
+pixel_transparent_21x30_16x (1).png
+pixel_transparent_21x30_16x (2).png
+pixel_transparent_21x30_16x (3).png
+pixel_transparent_21x30_16x (4).png
+pixel_transparent_21x30_16x (5).png
+pixel_transparent_21x30_16x (6).png
+pixel_transparent_21x30_16x (7).png
+pixel_transparent_21x30_16x (8).png
+pixel_transparent_21x30_16x.png
+pixel_transparent_22x22_16x (4).png
+pixel_transparent_22x22_16x.png
+pixel_transparent_23x22_16x.png
+pixel_transparent_23x23_16x (1).png
+pixel_transparent_23x23_16x (2).png
+pixel_transparent_23x23_16x (3).png
+pixel_transparent_23x23_16x (4).png
+pixel_transparent_23x23_16x (5).png
+pixel_transparent_23x23_16x (6).png
+pixel_transparent_23x23_16x.png
+pixel_transparent_24x21_16x.png
+pixel_transparent_24x24_16x.png
+pixel_transparent_25x25_16x.png
+pixel_transparent_26x21_16x (1).png
+pixel_transparent_26x21_16x.png
+pixel_transparent_26x23_16x.png
+pixel_transparent_26x31_16x.png
+pixel_transparent_26x38_16x.png
+pixel_transparent_30x30_16x (2).png
+pixel_transparent_30x30_16x.png
+pixel_transparent_30x31_16x.png
+pixel_transparent_30x35_16x (1).png
+pixel_transparent_30x35_16x.png
+pixel_transparent_30x39_16x.png
+pixel_transparent_33x39_16x.png
+pixel_transparent_33x46_16x.png
+pixel_transparent_35x56_16x.png
+pixel_transparent_36x47_16x.png
+pixel_transparent_37x41_16x.png
+pixel_transparent_37x44_16x.png
+pixel_transparent_38x49_16x.png
+pixel_transparent_40x39_16x.png
+pixel_transparent_42x49_16x (1).png
+pixel_transparent_44x52_16x.png
+pixel_transparent_45x32_16x.png
+pixel_transparent_48x48_16x (2).png
+pixel_transparent_48x48_16x (3).png
+pixel_transparent_48x48_16x (4).png
+pixel_transparent_48x48_16x.png
+pixel_transparent_49x64_16x.png
+pixel_transparent_50x60_16x.png
+pixel_transparent_51x79_16x (1).png
+pixel_transparent_52x40_16x.png
+pixel_transparent_52x54_16x.png
+pixel_transparent_54x33_16x.png
+pixel_transparent_54x66_16x.png
+pixel_transparent_56x68_16x (1).png
+pixel_transparent_60x60_16x.png
+pixel_transparent_60x64_16x.png
+pixel_transparent_62x64_16x (1).png
+pixel_transparent_67x81_16x.png
+pixel_transparent_96x98_16x.png`.split('\n');
+
+const CELL = 16; // 檔名裡的 16x
+const IMAGES = FILES.map(name => {
+  const m = name.match(/_(\d+)x(\d+)_16x(?:\s*\((\d+)\))?\.png$/i);
+  if (!m) return null;
+  const w = +m[1], h = +m[2], v = m[3] ? +m[3] : 0;
+  return { name, w, h, v, area: w * h, src: 'Fig/' + encodeURIComponent(name).replace(/%2F/g, '/') };
+}).filter(Boolean);
+
+const $ = id => document.getElementById(id);
+const state = { f: 'all', q: '', sort: 'area' };
+
+function sizeClass(it){
+  const mx = Math.max(it.w, it.h);
+  return mx <= 25 ? 's' : mx <= 50 ? 'm' : 'l';
+}
+const TAGS = { s: ['小', ''], m: ['中', 'm'], l: ['大', 'l'] };
+
+function visible(){
+  const q = state.q.trim().toLowerCase().replace(/[×*]/g, 'x').replace(/\s+/g, '');
+  let list = IMAGES.filter(it => {
+    if (state.f !== 'all' && sizeClass(it) !== state.f) return false;
+    if (q && !(`${it.w}x${it.h}`).includes(q)) return false;
+    return true;
+  });
+  const by = {
+    area: (a, b) => a.area - b.area || a.w - b.w || a.v - b.v,
+    areaDesc: (a, b) => b.area - a.area || b.w - a.w || a.v - b.v,
+    w: (a, b) => a.w - b.w || a.h - b.h || a.v - b.v,
+    h: (a, b) => a.h - b.h || a.w - b.w || a.v - b.v
+  }[state.sort];
+  return list.sort(by);
+}
+
+function render(){
+  const list = visible();
+  $('cnt').textContent = list.length;
+  const grid = $('grid');
+  grid.innerHTML = '';
+  if (!list.length){
+    grid.innerHTML = '<p class="empty">沒有符合的圖片，換個尺寸或按「全部」看看。</p>';
+    return;
+  }
+  for (const it of list){
+    const [label, cls] = TAGS[sizeClass(it)];
+    const card = document.createElement('article');
+    card.className = 'card';
+    const verTxt = it.v ? `<small>版本 ${it.v}</small>` : '';
+    card.innerHTML = `
+      <button class="thumb" type="button" aria-label="放大 ${it.w} 乘 ${it.h} 的圖片">
+        <img loading="lazy" alt="寬 ${it.w} 格、長 ${it.h} 格的像素圖" src="${it.src}">
+      </button>
+      <div class="meta">
+        <div class="size">${it.w} × ${it.h} <span class="tag ${cls}">${label}</span> ${verTxt}</div>
+        <small style="color:var(--mist)">寬 ${it.w} 格 ・ 長 ${it.h} 格 ・ 共 ${it.area} 格</small>
+        <div class="actions">
+          <button class="btn line view" type="button">🔍 放大</button>
+          <a class="btn red" href="${it.src}" download="${it.name}">⬇ 下載</a>
+        </div>
+      </div>`;
+    const img = card.querySelector('img');
+    img.addEventListener('error', () => card.querySelector('.thumb').classList.add('broken'));
+    card.querySelector('.thumb').addEventListener('click', () => openModal(it));
+    card.querySelector('.view').addEventListener('click', () => openModal(it));
+    grid.appendChild(card);
+  }
+}
+
+/* ===== 篩選 / 搜尋 / 排序 ===== */
+document.querySelectorAll('#sizeSeg button').forEach(b => b.addEventListener('click', () => {
+  state.f = b.dataset.f;
+  document.querySelectorAll('#sizeSeg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+}));
+$('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+$('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+
+/* ===== 放大視窗 ===== */
+let cur = null;
+function applyZoom(){
+  if (!cur) return;
+  const z = +$('zoom').value;           // 每格顯示成 z 的倍數（以 4px 為單位）
+  const cellPx = z * 4;                  // 例如 4× = 每格 16px（與原圖相同）
+  $('zoomV').textContent = z + '×';
+  const wpx = cur.w * cellPx, hpx = cur.h * cellPx;
+  const img = $('mImg');
+  img.style.width = wpx + 'px';
+  img.style.height = hpx + 'px';
+  const g = $('mGrid');
+  g.style.backgroundSize = cellPx + 'px ' + cellPx + 'px';
+  g.classList.toggle('on', $('gridOn').checked && cellPx >= 6);
+  $('mStage').style.backgroundSize = cellPx + 'px ' + cellPx + 'px';
+}
+function openModal(it){
+  cur = it;
+  $('mTitle').textContent = `寬 ${it.w} × 長 ${it.h} 格` + (it.v ? `（版本 ${it.v}）` : '');
+  const img = $('mImg');
+  img.src = it.src; img.alt = `寬 ${it.w} 格、長 ${it.h} 格的像素圖`;
+  $('mDl').href = it.src; $('mDl').setAttribute('download', it.name);
+  // 預設縮放：讓圖大約塞進視窗
+  const availW = Math.max(240, innerWidth - 80), availH = Math.max(240, innerHeight - 220);
+  const best = Math.floor(Math.min(availW / it.w, availH / it.h) / 4);
+  $('zoom').value = Math.min(12, Math.max(1, best));
+  applyZoom();
+  $('modal').classList.add('open');
+  $('mClose').focus();
+}
+function closeModal(){ $('modal').classList.remove('open'); cur = null; }
+$('mClose').addEventListener('click', closeModal);
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.id === 'mBody') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('zoom').addEventListener('input', applyZoom);
+$('gridOn').addEventListener('change', applyZoom);
+
+/* ===== 飄雪 ===== */
+(function(){
+  const sn = $('snow'), ch = ['❄', '❅', '❆', '✦'];
+  for (let i = 0; i < 26; i++){
+    const f = document.createElement('span');
+    f.className = 'flake'; f.textContent = ch[i % 4];
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (10 + Math.random() * 14) + 'px';
+    f.style.animationDuration = (9 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 18) + 's';
+    sn.appendChild(f);
+  }
+})();
+
+render();
+</script>
+</body>
+</html>
