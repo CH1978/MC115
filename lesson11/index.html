@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft 魔法圖形指令 · 小朋友版</title>
+<style>
+  :root{
+    --bg:#fff8e7; --ink:#2b2b3a; --soft:#6b6b80;
+    --blue:#4f8cff; --green:#34c759; --orange:#ff9f1c; --pink:#ff5e9c; --purple:#9b6bff;
+    --code:#1f2433;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.8; font-size:19px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+
+  /* 標題 */
+  .hero{
+    text-align:center; background:linear-gradient(135deg,#6ee7b7,#60a5fa);
+    border-radius:28px; padding:32px 20px; color:#fff; margin-bottom:18px;
+    box-shadow:0 6px 0 rgba(0,0,0,.12);
+  }
+  .hero h1{font-size:38px;line-height:1.3;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .hero p{font-size:20px;margin-top:8px}
+
+  /* 導覽 */
+  nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 26px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:10}
+  nav a{
+    text-decoration:none;color:#fff;font-weight:700;font-size:17px;
+    padding:8px 18px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.18);
+  }
+  nav a:nth-child(1){background:var(--blue)} nav a:nth-child(2){background:var(--green)}
+  nav a:nth-child(3){background:var(--orange)} nav a:nth-child(4){background:var(--pink)}
+  nav a:nth-child(5){background:var(--purple)} nav a:nth-child(6){background:#14b8a6}
+  nav a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+
+  /* 卡片 */
+  .card{
+    background:#fff;border-radius:26px;padding:26px;margin-bottom:28px;
+    border:4px solid var(--c,#ddd); box-shadow:0 8px 0 rgba(0,0,0,.08);
+    scroll-margin-top:80px;
+  }
+  .card h2{font-size:30px;color:var(--c);margin-bottom:4px}
+  .card h2 small{font-size:17px;color:var(--soft);font-weight:500;margin-left:6px}
+  .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:12px 0}
+  .row .text{flex:1 1 280px}
+  .row .pic{flex:0 0 auto;text-align:center;margin:0 auto}
+  .pic svg{max-width:100%;height:auto}
+  .pic .cap{font-size:15px;color:var(--soft);margin-top:4px}
+
+  h3{font-size:22px;margin:22px 0 8px}
+  h3::before{content:"⭐ "}
+
+  .tip{
+    background:#fff3c4;border-radius:18px;padding:14px 18px;margin:14px 0;border:3px dashed #f5b700;
+  }
+  .tip b{color:#b45309}
+
+  /* 參數小卡 */
+  .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0}
+  .p{background:#f4f7ff;border-radius:18px;padding:12px 16px;border:2px solid #dbe5ff}
+  .p .e{font-size:30px}
+  .p b{display:block;color:var(--blue);font-size:18px}
+  .p span{font-size:16px;color:var(--soft)}
+
+  /* 程式碼 */
+  .code-wrap{position:relative;background:var(--code);border-radius:18px;margin:12px 0;overflow:hidden}
+  .code-wrap pre{
+    padding:18px 100px 18px 20px;overflow-x:auto;color:#e2e8f0;
+    font-family:"Fira Code",Consolas,Monaco,monospace;font-size:16px;line-height:1.7;
+  }
+  .fn{color:#60a5fa}.enum{color:#34d399}.num{color:#fbbf24}.str{color:#f472b6}
+  .kw{color:#a78bfa}.op{color:#94a3b8}.cm{color:#7c8aa5}
+  .copy-btn{
+    position:absolute;top:10px;right:10px;border:none;border-radius:12px;
+    background:#ffd43b;color:#5a3b00;font-weight:700;font-size:15px;padding:6px 12px;cursor:pointer;
+    font-family:inherit;box-shadow:0 3px 0 #c99a00;
+  }
+  .copy-btn.copied{background:var(--green);color:#fff;box-shadow:0 3px 0 #1f8a3a}
+
+  /* 顏色小幫手 */
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .chip{background:var(--code);border-radius:14px;padding:6px 14px;font-size:16px;font-family:Consolas,monospace}
+  .chip small{font-family:inherit;color:#cbd5e1;margin-left:6px}
+
+  /* 三種填法 */
+  .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:14px 0}
+  .mode{background:#fff7fb;border:3px solid #ffd0e3;border-radius:22px;padding:14px;text-align:center}
+  .mode h4{font-size:22px;color:var(--pink)}
+  .mode p{font-size:16px;color:var(--soft);margin-top:6px}
+
+  .legend-box{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:15px;color:var(--soft);margin-top:8px}
+  .legend-box i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1px solid rgba(0,0,0,.2)}
+
+  a.inlink{color:var(--blue);font-weight:700}
+  footer{text-align:center;color:var(--soft);font-size:16px}
+  @media(max-width:600px){ body{font-size:17px} .hero h1{font-size:28px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero" id="top">
+    <h1>🧙 Minecraft 魔法圖形指令</h1>
+    <p>一句話，就能變出線、圓圈和大球！</p>
+  </div>
+
+  <nav>
+    <a href="#intro">開始</a>
+    <a href="#line">畫線</a>
+    <a href="#circle">圓圈</a>
+    <a href="#sphere">大球</a>
+    <a href="#modes">三種填法</a>
+    <a href="#axis">轉方向</a>
+  </nav>
+
+  <!-- ===== 開始 ===== -->
+  <section class="card" id="intro" style="--c:#4f8cff">
+    <h2>📖 這是什麼？</h2>
+    <div class="row">
+      <div class="text">
+        <p><b>Shapes（圖形）</b>就像魔法棒 🪄！<br>
+        你只要告訴電腦「用什麼方塊」「放在哪裡」，它就會一次幫你放好很多方塊，蓋房子的柱子、圓屋頂、大球都變得好簡單。</p>
+        <p style="margin-top:8px">我們有 <b>3 個魔法</b>：<b>線</b>、<b>圓圈</b>、<b>球</b>。</p>
+      </div>
+      <div class="pic">
+        <svg id="introPic" width="230" height="130" viewBox="0 0 230 130"></svg>
+      </div>
+    </div>
+
+    <h3>程式碼的顏色秘密</h3>
+    <p>程式裡的每種顏色都代表不一樣的東西：</p>
+    <div class="legend">
+      <span class="chip"><span class="fn">藍色</span><small>魔法名字（不能改）</small></span>
+      <span class="chip"><span class="enum">綠色</span><small>可以挑選的選項</small></span>
+      <span class="chip"><span class="num">黃色</span><small>數字（可以改！）</small></span>
+      <span class="chip"><span class="str">粉紅</span><small>文字（可以改！）</small></span>
+      <span class="chip"><span class="kw">紫色</span><small>固定的字</small></span>
+    </div>
+    <div class="tip">💡 <b>小提醒：</b>想玩出不一樣的效果，就改<span class="num">黃色的數字</span>和<span class="enum">綠色的方塊</span>吧！每段程式旁邊都有「📋 複製」按鈕。</div>
+  </section>
+
+  <!-- ===== 線 ===== -->
+  <section class="card" id="line" style="--c:#34c759">
+    <h2>📏 line <small>畫一條線</small></h2>
+    <div class="row">
+      <div class="text">
+        <p>從<b>起點</b>走到<b>終點</b>，一路放上方塊，就變成一條線！</p>
+        <p>就像用蠟筆把兩個點連起來 ✏️</p>
+      </div>
+      <div class="pic">
+        <svg id="linePic" width="250" height="250" viewBox="0 0 250 250"></svg>
+        <div class="cap">🚩 起點在左下，🏁 終點在右上</div>
+      </div>
+    </div>
+
+    <h3>魔法格式</h3>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">📋 複製</button>
+<pre><span class="fn">shapes.line</span><span class="op">(</span>
+    <span class="enum">GRASS</span><span class="op">,</span>              <span class="cm">// 用什麼方塊</span>
+    <span class="fn">pos</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span>    <span class="cm">// 起點</span>
+    <span class="fn">pos</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span>      <span class="cm">// 終點</span>
+<span class="op">)</span></pre>
+    </div>
+
+    <div class="params">
+      <div class="p"><div class="e">🧱</div><b>block 方塊</b><span>想用哪種方塊來畫線</span></div>
+      <div class="p"><div class="e">🚩</div><b>p1 起點</b><span>線從哪裡開始</span></div>
+      <div class="p"><div class="e">🏁</div><b>p2 終點</b><span>線到哪裡結束</span></div>
+    </div>
+
+    <div class="tip">📍 <b>pos(東, 上, 北)</b> 是「位置」的寫法：三個數字分別是<b>往東幾格、往上幾格、往北幾格</b>。<br>
+    <b>pos(0, 0, 0)</b> 就是你自己站的地方！</div>
+
+    <h3>試試看：金色斜線</h3>
+    <p>在聊天室打 <b>diag</b>，就會出現一條金色斜線！</p>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">📋 複製</button>
+<pre><span class="fn">player.onChat</span><span class="op">(</span><span class="str">"diag"</span><span class="op">,</span> <span class="kw">function</span> <span class="op">(</span><span class="op">)</span> <span class="op">{</span>
+    <span class="fn">shapes.line</span><span class="op">(</span>
+        <span class="enum">GOLD_BLOCK</span><span class="op">,</span>
+        <span class="fn">pos</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span>
+        <span class="fn">pos</span><span class="op">(</span><span class="num">10</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">10</span><span class="op">)</span>
+    <span class="op">)</span>
+<span class="op">}</span><span class="op">)</span></pre>
+    </div>
+    <p style="font-size:16px;color:var(--soft)">👉 <span class="str">"diag"</span> 是你打的暗號，可以改成別的字喔！</p>
+  </section>
+
+  <!-- ===== 圓圈 ===== -->
+  <section class="card" id="circle" style="--c:#ff9f1c">
+    <h2>⭕ circle <small>畫一個圓圈</small></h2>
+    <div class="row">
+      <div class="text">
+        <p>在<b>圓心</b>（中間點）的四周，放一圈方塊，就變成圓圈！</p>
+        <p><b>半徑</b>就是「從中間走到邊邊要走幾格」。半徑 <span class="num" style="background:#1f2433;padding:0 6px;border-radius:6px">4</span> 就是走 4 格。</p>
+      </div>
+      <div class="pic">
+        <svg id="circlePic" width="260" height="260" viewBox="0 0 260 260"></svg>
+        <div class="cap">⭐ 是圓心，紅線是半徑（4 格）</div>
+      </div>
+    </div>
+
+    <h3>魔法格式</h3>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">📋 複製</button>
+<pre><span class="fn">shapes.circle</span><span class="op">(</span>
+    <span class="enum">GRASS</span><span class="op">,</span>              <span class="cm">// 用什麼方塊</span>
+    <span class="fn">pos</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span>    <span class="cm">// 圓心在哪裡</span>
+    <span class="num">0</span><span class="op">,</span>                  <span class="cm">// 半徑（幾格）</span>
+    <span class="enum">Axis</span><span class="op">.</span><span class="enum">X</span><span class="op">,</span>            <span class="cm">// 圓圈怎麼放（躺著或站著）</span>
+    <span class="enum">ShapeOperation</span><span class="op">.</span><span class="enum">Replace</span> <span class="cm">// 怎麼填</span>
+<span class="op">)</span></pre>
+    </div>
+
+    <div class="params">
+      <div class="p"><div class="e">🧱</div><b>block 方塊</b><span>例如乾草堆 HAY_BLOCK</span></div>
+      <div class="p"><div class="e">⭐</div><b>center 圓心</b><span>圓圈的正中間</span></div>
+      <div class="p"><div class="e">📐</div><b>radius 半徑</b><span>中間到邊邊有幾格</span></div>
+      <div class="p"><div class="e">🔄</div><b>orientation 方向</b><span>躺著還是站著？看「轉方向」</span></div>
+      <div class="p"><div class="e">🎨</div><b>ShapeOperation</b><span>實心、空心還是只畫邊？看「三種填法」</span></div>
+    </div>
+
+    <h3>試試看：冰圈</h3>
+    <p>打 <b>icering</b>，你的腳邊會出現一圈冰，好涼爽 🧊</p>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">📋 複製</button>
+<pre><span class="fn">player.onChat</span><span class="op">(</span><span class="str">"icering"</span><span class="op">,</span> <span class="kw">function</span> <span class="op">(</span><span class="op">)</span> <span class="op">{</span>
+    <span class="fn">shapes.circle</span><span class="op">(</span>
+        <span class="enum">PACKED_ICE</span><span class="op">,</span>
+        <span class="fn">pos</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span>
+        <span class="num">5</span><span class="op">,</span>
+        <span class="enum">Axis</span><span class="op">.</span><span class="enum">Y</span><span class="op">,</span>
+        <span class="enum">ShapeOperation</span><span class="op">.</span><span class="enum">Outline</span>
+    <span class="op">)</span>
+<span class="op">}</span><span class="op">)</span></pre>
+    </div>
+  </section>
+
+  <!-- ===== 球 ===== -->
+  <section class="card" id="sphere" style="--c:#ff5e9c">
+    <h2>🔮 sphere <small>變出一顆大球</small></h2>
+    <div class="row">
+      <div class="text">
+        <p>球就是「立體的圓圈」！把很多圓圈疊起來，就變成一顆球。</p>
+        <p>球也有<b>球心</b>和<b>半徑</b>，用法和圓圈很像，只是<b>不用選方向</b>，因為球轉哪邊都一樣圓 😄</p>
+      </div>
+      <div class="pic">
+        <svg id="spherePic" width="230" height="230" viewBox="0 0 230 230"></svg>
+        <div class="cap">一顆用方塊疊成的球</div>
+      </div>
+    </div>
+
+    <h3>魔法格式</h3>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">📋 複製</button>
+<pre><span class="fn">shapes.sphere</span><span class="op">(</span>
+    <span class="enum">GRASS</span><span class="op">,</span>              <span class="cm">// 用什麼方塊</span>
+    <span class="fn">pos</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span>    <span class="cm">// 球心</span>
+    <span class="num">0</span><span class="op">,</span>                  <span class="cm">// 半徑</span>
+    <span class="enum">ShapeOperation</span><span class="op">.</span><span class="enum">Replace</span>
+<span class="op">)</span></pre>
+    </div>
+
+    <div class="params">
+      <div class="p"><div class="e">🧱</div><b>block 方塊</b><span>例如碎石 GRAVEL</span></div>
+      <div class="p"><div class="e">⭐</div><b>center 球心</b><span>球的正中間</span></div>
+      <div class="p"><div class="e">📐</div><b>radius 半徑</b><span>中間到表面有幾格</span></div>
+      <div class="p"><div class="e">🎨</div><b>ShapeOperation</b><span>實心、空心或只畫表面</span></div>
+    </div>
+
+    <h3>試試看：天上的大石頭</h3>
+    <p>打 <b>toprock</b>，頭上會飄著一顆花崗岩大球。<b>小心別被壓到！</b> 😆</p>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">📋 複製</button>
+<pre><span class="fn">player.onChat</span><span class="op">(</span><span class="str">"toprock"</span><span class="op">,</span> <span class="kw">function</span> <span class="op">(</span><span class="op">)</span> <span class="op">{</span>
+    <span class="fn">shapes.sphere</span><span class="op">(</span>
+        <span class="enum">GRANITE</span><span class="op">,</span>
+        <span class="fn">pos</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">5</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span>
+        <span class="num">3</span><span class="op">,</span>
+        <span class="enum">ShapeOperation</span><span class="op">.</span><span class="enum">Replace</span>
+    <span class="op">)</span>
+<span class="op">}</span><span class="op">)</span></pre>
+    </div>
+    <p style="font-size:16px;color:var(--soft)">👉 <span class="fn">pos</span>(0, <span class="num">5</span>, 0) 的 5 是「往上 5 格」，所以球會在頭上。</p>
+  </section>
+
+  <!-- ===== 三種填法 ===== -->
+  <section class="card" id="modes" style="--c:#9b6bff">
+    <h2>🎨 ShapeOperation <small>三種填法</small></h2>
+    <p>圓圈和球的「裡面」要怎麼處理？有 <b>3 種選擇</b>。下面的圖是把圓切開來看的樣子 🔪🍉</p>
+
+    <div class="three">
+      <div class="mode">
+        <h4>Replace 替換</h4>
+        <svg id="modeReplace" width="200" height="200" viewBox="0 0 200 200"></svg>
+        <p>👉 <b>全部填滿</b>，變成實心的！</p>
+      </div>
+      <div class="mode">
+        <h4>Hollow 空心</h4>
+        <svg id="modeHollow" width="200" height="200" viewBox="0 0 200 200"></svg>
+        <p>👉 只放<b>外面一圈</b>，裡面<b>清成空氣</b>，像空心巧克力 🍫</p>
+      </div>
+      <div class="mode">
+        <h4>Outline 外框</h4>
+        <svg id="modeOutline" width="200" height="200" viewBox="0 0 200 200"></svg>
+        <p>👉 只放<b>外面一圈</b>，裡面<b>原來有什麼就留著</b></p>
+      </div>
+    </div>
+    <div class="legend-box">
+      <span><i style="background:#34c759"></i>新放的方塊</span>
+      <span><i style="background:#a9744f"></i>原本的泥土</span>
+      <span><i style="background:#fff"></i>空氣（什麼都沒有）</span>
+    </div>
+
+    <div class="tip">💡 <b>怎麼選？</b><br>
+    🟩 想要「實心」的球 → <b>Replace</b><br>
+    🟩 想蓋「空心的房子或屋頂」→ <b>Hollow</b><br>
+    🟩 只想畫「一圈邊邊」、不想弄壞裡面 → <b>Outline</b></div>
+  </section>
+
+  <!-- ===== 轉方向 ===== -->
+  <section class="card" id="axis" style="--c:#14b8a6">
+    <h2>🧭 Axis <small>圓圈要躺著還是站著？</small></h2>
+    <p>畫圓圈時要告訴電腦：圓圈要<b>躺在地上</b>，還是<b>站起來</b>？這就是 <b>Axis（軸）</b>。</p>
+    <p>小祕訣：想像有一根<b>穿過圓心的長棍子</b>，圓圈就是繞著棍子轉的圈圈 🍩</p>
+
+    <div class="three">
+      <div class="mode" style="border-color:#bdeee8;background:#f2fffd">
+        <h4 style="color:#0f9e8f">Axis.Y</h4>
+        <svg width="200" height="170" viewBox="0 0 200 170" id="axY"></svg>
+        <p>棍子<b>上下</b>插 → 圓圈<b>平躺</b>在地上，像呼啦圈 🛞</p>
+      </div>
+      <div class="mode" style="border-color:#bdeee8;background:#f2fffd">
+        <h4 style="color:#0f9e8f">Axis.X</h4>
+        <svg width="200" height="170" viewBox="0 0 200 170" id="axX"></svg>
+        <p>棍子<b>東西</b>插 → 圓圈<b>站起來</b>，面對東西方</p>
+      </div>
+      <div class="mode" style="border-color:#bdeee8;background:#f2fffd">
+        <h4 style="color:#0f9e8f">Axis.Z</h4>
+        <svg width="200" height="170" viewBox="0 0 200 170" id="axZ"></svg>
+        <p>棍子<b>南北</b>插 → 圓圈<b>站起來</b>，面對南北方</p>
+      </div>
+    </div>
+
+    <div class="tip">🚪 想做<b>圓形的門</b>或<b>傳送門</b>，就用 <b>X</b> 或 <b>Z</b>；想做<b>圓形的地板、池塘</b>，就用 <b>Y</b>！</div>
+  </section>
+
+  <footer>🎉 你學會 3 個魔法了！快去 Minecraft 裡試試看吧～</footer>
+</div>
+
+<script>
+  /* ---------- 複製按鈕 ---------- */
+  function copyCode(btn){
+    const text = btn.parentElement.querySelector('pre').innerText;
+    const ok = () => { btn.classList.add('copied'); btn.innerHTML='✅ 已複製';
+      setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML='📋 複製';},1800); };
+    const fb = () => { const t=document.createElement('textarea'); t.value=text; t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select(); try{document.execCommand('copy');ok();}catch(e){alert('複製失敗，請手動選取');} document.body.removeChild(t); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok).catch(fb);} else fb();
+  }
+
+  /* ---------- 畫圖小工具 ---------- */
+  const NS='http://www.w3.org/2000/svg';
+  function el(svg,tag,attrs,text){
+    const e=document.createElementNS(NS,tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]);
+    if(text!==undefined) e.textContent=text;
+    svg.appendChild(e); return e;
+  }
+  function $(id){return document.getElementById(id)}
+
+  /* 方塊格子：fn(x,y) 回傳顏色或 null */
+  function grid(svg,n,size,ox,oy,fn){
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+      const c=fn(x,y);
+      el(svg,'rect',{x:ox+x*size,y:oy+y*size,width:size,height:size,
+        fill:c||'#fff',stroke:c?'rgba(0,0,0,.35)':'#e5e7eb','stroke-width':1});
+    }
+  }
+  function discFilled(n,c,r){ return (x,y)=>Math.hypot(x-c,y-c)<=r+0.5; }
+  function isEdge(f,x,y){ return f(x,y) && (!f(x+1,y)||!f(x-1,y)||!f(x,y+1)||!f(x,y-1)); }
+
+  /* ---------- 開頭圖：線＋圓＋球 ---------- */
+  (function(){
+    const s=$('introPic');
+    // 線
+    for(let i=0;i<5;i++) el(s,'rect',{x:10+i*14,y:90-i*14,width:14,height:14,fill:'#ffd43b',stroke:'rgba(0,0,0,.4)'});
+    // 圓
+    const f=discFilled(9,4,3);
+    for(let y=0;y<9;y++)for(let x=0;x<9;x++) if(isEdge(f,x,y)) el(s,'rect',{x:95+x*11,y:15+y*11,width:11,height:11,fill:'#ff9f1c',stroke:'rgba(0,0,0,.35)'});
+    // 球
+    const g=el(s,'defs',{}); const rg=document.createElementNS(NS,'radialGradient'); rg.setAttribute('id','ig'); rg.setAttribute('cx','35%'); rg.setAttribute('cy','30%');
+    [['0','#ffd0e3'],['1','#ff5e9c']].forEach(a=>{const st=document.createElementNS(NS,'stop');st.setAttribute('offset',a[0]);st.setAttribute('stop-color',a[1]);rg.appendChild(st)}); g.appendChild(rg);
+    el(s,'circle',{cx:185,cy:95,r:30,fill:'url(#ig)'});
+    el(s,'text',{x:50,y:122,'text-anchor':'middle','font-size':14,fill:'#6b6b80'},'線');
+    el(s,'text',{x:145,y:122,'text-anchor':'middle','font-size':14,fill:'#6b6b80'},'圓圈');
+    el(s,'text',{x:195,y:122,'text-anchor':'middle','font-size':14,fill:'#6b6b80'},'球');
+  })();
+
+  /* ---------- 線 ---------- */
+  (function(){
+    const s=$('linePic'), n=10, sz=22, ox=15, oy=15;
+    grid(s,n,sz,ox,oy,(x,y)=> (x===n-1-y) ? '#ffd43b' : null);
+    el(s,'text',{x:ox+2,y:oy+n*sz-2-4+16,'font-size':22},'🚩');
+    el(s,'text',{x:ox+(n-1)*sz,y:oy+20,'font-size':22},'🏁');
+  })();
+
+  /* ---------- 圓圈（半徑 4） ---------- */
+  (function(){
+    const s=$('circlePic'), n=11, sz=22, ox=9, oy=9, c=5;
+    const f=discFilled(n,c,4);
+    grid(s,n,sz,ox,oy,(x,y)=> isEdge(f,x,y)?'#ff9f1c':null);
+    const cx=ox+c*sz+sz/2, cy=oy+c*sz+sz/2;
+    el(s,'line',{x1:cx,y1:cy,x2:cx+4*sz,y2:cy,stroke:'#e11d48','stroke-width':4,'stroke-linecap':'round'});
+    el(s,'text',{x:cx,y:cy+8,'text-anchor':'middle','font-size':22},'⭐');
+    for(let i=1;i<=4;i++) el(s,'text',{x:cx+i*sz-2,y:cy-8,'text-anchor':'middle','font-size':12,fill:'#e11d48','font-weight':700},i);
+  })();
+
+  /* ---------- 球（像積木堆成） ---------- */
+  (function(){
+    const s=$('spherePic');
+    const d=document.createElementNS(NS,'defs'); s.appendChild(d);
+    const rg=document.createElementNS(NS,'radialGradient'); rg.setAttribute('id','sg'); rg.setAttribute('cx','35%'); rg.setAttribute('cy','30%'); rg.setAttribute('r','75%');
+    [['0','#ffe1ee'],['0.6','#ff7fb0'],['1','#d6336c']].forEach(a=>{const st=document.createElementNS(NS,'stop');st.setAttribute('offset',a[0]);st.setAttribute('stop-color',a[1]);rg.appendChild(st)}); d.appendChild(rg);
+    const cp=document.createElementNS(NS,'clipPath'); cp.setAttribute('id','scl'); const cc=document.createElementNS(NS,'circle'); cc.setAttribute('cx',115);cc.setAttribute('cy',115);cc.setAttribute('r',100); cp.appendChild(cc); d.appendChild(cp);
+    el(s,'circle',{cx:115,cy:115,r:100,fill:'url(#sg)'});
+    const g=el(s,'g',{'clip-path':'url(#scl)'});
+    for(let i=0;i<=230;i+=20){
+      el(g,'line',{x1:i,y1:0,x2:i,y2:230,stroke:'rgba(255,255,255,.35)','stroke-width':2});
+      el(g,'line',{x1:0,y1:i,x2:230,y2:i,stroke:'rgba(255,255,255,.35)','stroke-width':2});
+    }
+    el(s,'circle',{cx:115,cy:115,r:100,fill:'none',stroke:'rgba(0,0,0,.25)','stroke-width':3});
+    el(s,'text',{x:115,y:122,'text-anchor':'middle','font-size':26},'⭐');
+    el(s,'line',{x1:115,y1:115,x2:215,y2:115,stroke:'#fff','stroke-width':3,'stroke-dasharray':'6 5'});
+    el(s,'text',{x:168,y:106,'text-anchor':'middle','font-size':14,fill:'#fff','font-weight':700},'半徑');
+  })();
+
+  /* ---------- 三種填法（把球切開的剖面，半徑 4） ---------- */
+  (function(){
+    const n=11, sz=18, ox=1, oy=1, c=5, f=discFilled(n,c,4);
+    const G='#34c759', D='#a9744f';
+    // Replace：圓內全部新方塊
+    grid($('modeReplace'),n,sz,ox,oy,(x,y)=> f(x,y)?G:D);
+    // Hollow：邊是新方塊，裡面空氣
+    grid($('modeHollow'),n,sz,ox,oy,(x,y)=> isEdge(f,x,y)?G:(f(x,y)?null:D));
+    // Outline：邊是新方塊，裡面維持原本（泥土）
+    grid($('modeOutline'),n,sz,ox,oy,(x,y)=> isEdge(f,x,y)?G:D);
+  })();
+
+  /* ---------- 軸向圖 ---------- */
+  function axisBase(svg){
+    // 地面
+    el(svg,'polygon',{points:'20,140 130,140 180,115 70,115',fill:'#bfe9a8',stroke:'#7cc35a','stroke-width':2});
+    // 小人
+    el(svg,'text',{x:100,y:135,'text-anchor':'middle','font-size':26},'🧍');
+  }
+  (function(){
+    // Y：平躺
+    const s=$('axY'); axisBase(s);
+    el(s,'ellipse',{cx:100,cy:127,rx:55,ry:17,fill:'none',stroke:'#14b8a6','stroke-width':8});
+    el(s,'line',{x1:100,y1:20,x2:100,y2:150,stroke:'#e11d48','stroke-width':3,'stroke-dasharray':'6 4'});
+    el(s,'text',{x:112,y:30,'font-size':16,fill:'#e11d48','font-weight':700},'↑ 上下');
+  })();
+  (function(){
+    // X：東西方向（正面站起來）
+    const s=$('axX'); axisBase(s);
+    el(s,'circle',{cx:100,cy:70,r:50,fill:'none',stroke:'#14b8a6','stroke-width':8});
+    el(s,'line',{x1:10,y1:70,x2:190,y2:70,stroke:'#e11d48','stroke-width':3,'stroke-dasharray':'6 4'});
+    el(s,'text',{x:12,y:62,'font-size':16,fill:'#e11d48','font-weight':700},'西');
+    el(s,'text',{x:172,y:62,'font-size':16,fill:'#e11d48','font-weight':700},'東');
+  })();
+  (function(){
+    // Z：南北方向（側面站起來）
+    const s=$('axZ'); axisBase(s);
+    el(s,'ellipse',{cx:100,cy:70,rx:20,ry:50,fill:'none',stroke:'#14b8a6','stroke-width':8,transform:'rotate(18 100 70)'});
+    el(s,'line',{x1:55,y1:125,x2:150,y2:25,stroke:'#e11d48','stroke-width':3,'stroke-dasharray':'6 4'});
+    el(s,'text',{x:140,y:20,'font-size':16,fill:'#e11d48','font-weight':700},'北');
+    el(s,'text',{x:30,y:150,'font-size':16,fill:'#e11d48','font-weight':700},'南');
+  })();
+</script>
+</body>
+</html>
